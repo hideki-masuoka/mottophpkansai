@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Infrastructure;
+
+use App\Infrastructure\JsonSiteConfigRepository;
+use PHPUnit\Framework\TestCase;
+use RuntimeException;
+
+final class JsonSiteConfigRepositoryTest extends TestCase
+{
+    public function testLoadsProductionSiteJson(): void
+    {
+        $repo = new JsonSiteConfigRepository(__DIR__ . '/../../data/site.json');
+        $config = $repo->get();
+
+        self::assertSame('mottophpkansai', $config->name);
+        self::assertNotEmpty($config->description);
+        self::assertStringStartsWith('https://', $config->contactFormUrl);
+        self::assertNotEmpty($config->socialLinks);
+    }
+
+    public function testThrowsWhenFileDoesNotExist(): void
+    {
+        $this->expectException(RuntimeException::class);
+
+        $repo = new JsonSiteConfigRepository(__DIR__ . '/missing-site.json');
+        $repo->get();
+    }
+}
