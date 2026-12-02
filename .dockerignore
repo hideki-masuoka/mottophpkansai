@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+vendor
+tests
+working-docs
+.phpunit.cache
+.phpunit.result.cache
+coverage
+*.md
+compose.yaml
+phpunit.xml
+phpstan.neon
+eslint.config.js
+.prettierrc
