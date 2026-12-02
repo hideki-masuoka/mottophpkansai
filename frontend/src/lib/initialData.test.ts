@@ -16,6 +16,7 @@ describe('readInitialData', () => {
         hashtag: '#mottophpkansai',
         relatedHashtags: ['#phpkansai'],
         socialLinks: [{ label: 'X', url: 'https://x.com/' }],
+        techStack: [{ name: 'PHP 8.6', url: 'https://www.php.net/' }],
         disclaimer: 'Disclaimer',
       },
       upcomingEvents: [],

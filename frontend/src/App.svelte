@@ -28,7 +28,7 @@
     <ContactSection site={data.site} />
   </main>
 
-  <Footer siteName={data.site.name} />
+  <Footer siteName={data.site.name} techStack={data.site.techStack} />
 </div>
 
 <style>

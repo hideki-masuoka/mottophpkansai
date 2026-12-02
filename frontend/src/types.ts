@@ -18,6 +18,11 @@ export interface SocialLink {
   url: string;
 }
 
+export interface TechStackItem {
+  name: string;
+  url: string;
+}
+
 export interface SiteConfig {
   name: string;
   tagline: string;
@@ -26,6 +31,7 @@ export interface SiteConfig {
   hashtag: string;
   relatedHashtags: string[];
   socialLinks: SocialLink[];
+  techStack: TechStackItem[];
   disclaimer: string;
 }
 

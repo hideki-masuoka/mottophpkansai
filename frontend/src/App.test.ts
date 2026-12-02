@@ -15,6 +15,10 @@ const fixture: HomePagePayload = {
     socialLinks: [
       { label: 'X (#mottophpkansai)', url: 'https://x.com/search?q=%23mottophpkansai' },
     ],
+    techStack: [
+      { name: 'PHP 8.6', url: 'https://www.php.net/' },
+      { name: 'Flight PHP', url: 'https://docs.flightphp.com/' },
+    ],
     disclaimer: '本サイトで紹介しているイベントは有志による非公式コミュニティイベントです。',
   },
   upcomingEvents: [
