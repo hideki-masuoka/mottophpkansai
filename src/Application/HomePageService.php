@@ -21,10 +21,15 @@ use App\Domain\SiteConfigRepositoryInterface;
  */
 final readonly class HomePageService
 {
+    private string $phpVersion;
+
     public function __construct(
         private EventRepositoryInterface $events,
         private SiteConfigRepositoryInterface $siteConfig,
-    ) {}
+        ?string $phpVersion = null,
+    ) {
+        $this->phpVersion = $phpVersion ?? sprintf('%d.%d', PHP_MAJOR_VERSION, PHP_MINOR_VERSION);
+    }
 
     /**
      * @return HomePagePayload
@@ -47,8 +52,17 @@ final readonly class HomePageService
         usort($upcoming, static fn (Event $a, Event $b): int => strcmp($a->date, $b->date));
         usort($past, static fn (Event $a, Event $b): int => strcmp($b->date, $a->date));
 
+        $site = $this->siteConfig->get()->toArray();
+        $site['techStack'] = array_map(
+            fn (array $item): array => [
+                'name' => $item['name'] === 'PHP' ? sprintf('PHP %s', $this->phpVersion) : $item['name'],
+                'url' => $item['url'],
+            ],
+            $site['techStack'],
+        );
+
         return [
-            'site' => $this->siteConfig->get()->toArray(),
+            'site' => $site,
             'upcomingEvents' => array_map(
                 static fn (Event $event): array => $event->toArray(),
                 $upcoming,

@@ -19,6 +19,8 @@ final class JsonSiteConfigRepositoryTest extends TestCase
         self::assertNotEmpty($config->description);
         self::assertStringStartsWith('https://', $config->contactFormUrl);
         self::assertNotEmpty($config->socialLinks);
+        self::assertCount(5, $config->techStack);
+        self::assertSame('PHP', $config->techStack[0]->name);
     }
 
     public function testThrowsWhenFileDoesNotExist(): void

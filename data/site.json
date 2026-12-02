@@ -11,5 +11,27 @@
       "url": "https://x.com/search?q=%23mottophpkansai"
     }
   ],
+  "techStack": [
+    {
+      "name": "PHP",
+      "url": "https://www.php.net/"
+    },
+    {
+      "name": "Flight PHP",
+      "url": "https://docs.flightphp.com/"
+    },
+    {
+      "name": "FrankenPHP",
+      "url": "https://frankenphp.dev/"
+    },
+    {
+      "name": "Svelte 5",
+      "url": "https://svelte.dev/"
+    },
+    {
+      "name": "Cloud Run",
+      "url": "https://cloud.google.com/run"
+    }
+  ],
   "disclaimer": "本サイトで紹介しているイベントは有志による非公式コミュニティイベントです。PHPカンファレンス関西実行委員会へのお問い合わせはお控えください。"
 }

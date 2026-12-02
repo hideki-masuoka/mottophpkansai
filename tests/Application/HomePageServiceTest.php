@@ -10,6 +10,7 @@ use App\Domain\EventRepositoryInterface;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
 use App\Domain\SocialLink;
+use App\Domain\TechStackItem;
 use PHPUnit\Framework\TestCase;
 
 final class HomePageServiceTest extends TestCase
@@ -88,16 +89,22 @@ final class HomePageServiceTest extends TestCase
                     hashtag: '#mottophpkansai',
                     relatedHashtags: ['#phpkansai'],
                     socialLinks: [new SocialLink('X', 'https://x.com/')],
+                    techStack: [
+                        new TechStackItem('PHP', 'https://www.php.net/'),
+                        new TechStackItem('Flight PHP', 'https://docs.flightphp.com/'),
+                    ],
                     disclaimer: 'Disclaimer',
                 );
             }
         };
 
-        $service = new HomePageService($eventRepo, $siteRepo);
+        $service = new HomePageService($eventRepo, $siteRepo, phpVersion: '8.6');
         $payload = $service->buildPayload();
 
         self::assertSame('mottophpkansai', $payload['site']['name']);
         self::assertSame(['u1', 'u2'], array_column($payload['upcomingEvents'], 'id'));
         self::assertSame(['p2', 'p1'], array_column($payload['pastEvents'], 'id'));
+        self::assertSame('PHP 8.6', $payload['site']['techStack'][0]['name']);
+        self::assertSame('Flight PHP', $payload['site']['techStack'][1]['name']);
     }
 }

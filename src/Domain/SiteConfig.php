@@ -8,6 +8,7 @@ use InvalidArgumentException;
 
 /**
  * @phpstan-import-type SocialLinkArray from SocialLink
+ * @phpstan-import-type TechStackItemArray from TechStackItem
  * @phpstan-type SiteConfigArray array{
  *     name: string,
  *     tagline: string,
@@ -16,6 +17,7 @@ use InvalidArgumentException;
  *     hashtag: string,
  *     relatedHashtags: list<string>,
  *     socialLinks: list<SocialLinkArray>,
+ *     techStack: list<TechStackItemArray>,
  *     disclaimer: string
  * }
  */
@@ -24,6 +26,7 @@ final readonly class SiteConfig
     /**
      * @param list<string> $relatedHashtags
      * @param list<SocialLink> $socialLinks
+     * @param list<TechStackItem> $techStack
      */
     public function __construct(
         public string $name,
@@ -33,6 +36,7 @@ final readonly class SiteConfig
         public string $hashtag,
         public array $relatedHashtags,
         public array $socialLinks,
+        public array $techStack,
         public string $disclaimer,
     ) {
         if ($name === '' || $description === '') {
@@ -72,6 +76,21 @@ final readonly class SiteConfig
             );
         }
 
+        $rawTechStack = $data['techStack'] ?? [];
+        if (!is_array($rawTechStack)) {
+            throw new InvalidArgumentException('techStack must be an array.');
+        }
+        $techStack = [];
+        foreach ($rawTechStack as $item) {
+            if (!is_array($item)) {
+                throw new InvalidArgumentException('Each techStack item must be an object.');
+            }
+            $techStack[] = new TechStackItem(
+                name: self::requireString($item, 'name'),
+                url: self::requireString($item, 'url'),
+            );
+        }
+
         return new self(
             name: self::requireString($data, 'name'),
             tagline: self::requireString($data, 'tagline'),
@@ -80,6 +99,7 @@ final readonly class SiteConfig
             hashtag: self::requireString($data, 'hashtag'),
             relatedHashtags: $relatedHashtags,
             socialLinks: $socialLinks,
+            techStack: $techStack,
             disclaimer: self::requireString($data, 'disclaimer'),
         );
     }
@@ -99,6 +119,10 @@ final readonly class SiteConfig
             'socialLinks' => array_map(
                 static fn (SocialLink $link): array => $link->toArray(),
                 $this->socialLinks,
+            ),
+            'techStack' => array_map(
+                static fn (TechStackItem $item): array => $item->toArray(),
+                $this->techStack,
             ),
             'disclaimer' => $this->disclaimer,
         ];
