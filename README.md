@@ -62,3 +62,15 @@ npm run build
 
 - **イベント追加・ステータス変更**: `data/events.json` を編集します（`status`: `"upcoming"` または `"past"`）。
 - **Google フォーム URL・SNS リンク等の変更**: `data/site.json` を編集します。
+
+## デプロイ（Google Cloud Run）
+
+詳細は `working-docs/deploy-plan.md` を参照してください。
+
+```bash
+# ドライラン（品質チェック + コマンド確認）
+GCP_PROJECT_ID=<YOUR_GCP_PROJECT_ID> ./scripts/deploy.sh --dry-run
+
+# 本番デプロイ実行
+GCP_PROJECT_ID=<YOUR_GCP_PROJECT_ID> ./scripts/deploy.sh
+```
