@@ -1,0 +1,15 @@
+{
+  "name": "mottophpkansai",
+  "tagline": "PHPカンファレンス関西を、もっと楽しく、もっと深く。",
+  "description": "PHPカンファレンス関西の来場者体験をさらに良くするための非公式コミュニティイベントです。カンファレンス参加者も、そうでないかたも、どなたでも参加することができます。",
+  "contactFormUrl": "https://forms.gle/PLACEHOLDER-CONTACT-FORM",
+  "hashtag": "#mottophpkansai",
+  "relatedHashtags": ["#phpkansai"],
+  "socialLinks": [
+    {
+      "label": "X (#mottophpkansai)",
+      "url": "https://x.com/search?q=%23mottophpkansai"
+    }
+  ],
+  "disclaimer": "本サイトで紹介しているイベントは有志による非公式コミュニティイベントです。PHPカンファレンス関西実行委員会へのお問い合わせはお控えください。"
+}

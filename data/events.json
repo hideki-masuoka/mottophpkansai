@@ -1,0 +1,86 @@
+[
+  {
+    "id": "414496",
+    "title": "非公式闇前夜祭->PHPカンファレンス関西2026",
+    "status": "upcoming",
+    "date": "2027-01-15",
+    "displayDate": "2027年1月15日(金) 18:30〜",
+    "venue": "キャンパスプラザ京都（JR京都駅前）",
+    "area": "京都",
+    "summary": "JR京都駅前・キャンパスプラザ京都に会場を用意して開催する、PHPカンファレンス関西2026の非公式前夜祭。公開アンカンファレンスから生まれた有志イベントで、カンファレンス参加者もそうでない方もどなたでも参加できます。",
+    "url": "https://phphiunkaku.connpass.com/event/414496/",
+    "tags": ["前夜祭", "京都", "PHPカンファレンス関西2026"]
+  },
+  {
+    "id": "414499",
+    "title": "非公式アフター御苑ハック->PHPカンファレンス関西2026",
+    "status": "upcoming",
+    "date": "2027-01-17",
+    "displayDate": "2027年1月17日(日) 10:00〜",
+    "venue": "鴨沂会館（鴨川・京都御苑エリア）",
+    "area": "京都",
+    "summary": "鴨川と京都御苑の間に位置する鴨沂会館で開催する、PHPカンファレンス関西2026の非公式アフターハック。カンファレンスの熱気そのままに、コードを書いたり語り合ったりして交流を深めましょう。",
+    "url": "https://phphiunkaku.connpass.com/event/414499/",
+    "tags": ["アフターイベント", "ハック", "京都", "PHPカンファレンス関西2026"]
+  },
+  {
+    "id": "360306",
+    "title": "【祝日】PHPer酒巡り2025 vol1 神戸・灘の日本酒",
+    "status": "past",
+    "date": "2025-07-21",
+    "displayDate": "2025年7月21日(月・祝) 09:45〜",
+    "venue": "兵庫県神戸市・灘エリア",
+    "area": "神戸",
+    "summary": "400年以上の酒造りの歴史を持つ日本三大酒処・灘を巡る有志企画。灘の日本酒や歴史を通じてPHPカンファレンス関西2025の開催地・神戸をより深く知り、参加者同士の交流を楽しみました。",
+    "url": "https://connpass.com/event/360306/",
+    "tags": ["交流", "神戸", "PHPカンファレンス関西2025"]
+  },
+  {
+    "id": "363150",
+    "title": "PHPer vs 六甲山 （PHPer以外も可、最小催行人数3人）",
+    "status": "past",
+    "date": "2025-07-21",
+    "displayDate": "2025年7月21日(月・祝) 10:00〜",
+    "venue": "兵庫県神戸市・六甲山",
+    "area": "神戸",
+    "summary": "PHPカンファレンス関西2025で神戸に集まった仲間と一緒に六甲山を登ろうというアウトドア企画。IT談義をしながら気持ちよく汗を流しました。",
+    "url": "https://mt-it.connpass.com/event/363150/",
+    "tags": ["アウトドア", "神戸", "PHPカンファレンス関西2025"]
+  },
+  {
+    "id": "354724",
+    "title": "PHP Lovers Meetup vol.9 after phpkansai OSS Gate",
+    "status": "past",
+    "date": "2025-07-20",
+    "displayDate": "2025年7月20日(日) 10:00〜",
+    "venue": "兵庫県神戸市中央区（小野浜町）",
+    "area": "神戸",
+    "summary": "PHP Lovers Meetup主催による、PHPカンファレンス関西2025のアフター企画として開催されたOSS Gateワークショップ。OSS開発への一歩をみんなで踏み出しました。",
+    "url": "https://php-lovers-meetup.connpass.com/event/354724/",
+    "tags": ["OSS Gate", "ワークショップ", "神戸", "PHPカンファレンス関西2025"]
+  },
+  {
+    "id": "299869",
+    "title": "PHP Lovers Meetup vol.4 + OSS Gate in 関西",
+    "status": "past",
+    "date": "2024-02-12",
+    "displayDate": "2024年2月12日(月・祝) 10:00〜",
+    "venue": "大阪梅田ツインタワーズ・ノース 35階",
+    "area": "大阪",
+    "summary": "PHP Lovers Meetupが関西で開催したOSS Gate仕様のワークショップ。PHPカンファレンス関西2024のアフターイベントとして、OSSコントリビューションを体験しました。",
+    "url": "https://php-lovers-meetup.connpass.com/event/299869/",
+    "tags": ["OSS Gate", "ワークショップ", "大阪", "PHPカンファレンス関西2024"]
+  },
+  {
+    "id": "309163",
+    "title": "【非公式！前夜祭】 PHPカンファレンス関西2024",
+    "status": "past",
+    "date": "2024-02-10",
+    "displayDate": "2024年2月10日(土) 18:00〜",
+    "venue": "大阪産業創造館 5F 研修室C（本町）",
+    "area": "大阪",
+    "summary": "大阪・本町の大阪産業創造館で開催されたPHPカンファレンス関西2024の非公式前夜祭。参加者が持ち寄った熱量で盛り上がった伝説の前夜祭です。",
+    "url": "https://connpass.com/event/309163/",
+    "tags": ["前夜祭", "大阪", "PHPカンファレンス関西2024"]
+  }
+]
