@@ -7,6 +7,7 @@ namespace App\Domain;
 use InvalidArgumentException;
 
 /**
+ * @phpstan-import-type EventContributorArray from EventContributor
  * @phpstan-type EventArray array{
  *     id: string,
  *     title: string,
@@ -17,13 +18,17 @@ use InvalidArgumentException;
  *     area: string,
  *     summary: string,
  *     url: string,
- *     tags: list<string>
+ *     tags: list<string>,
+ *     sponsors: list<EventContributorArray>,
+ *     supporters: list<EventContributorArray>
  * }
  */
 final readonly class Event
 {
     /**
      * @param list<string> $tags
+     * @param list<EventContributor> $sponsors
+     * @param list<EventContributor> $supporters
      */
     public function __construct(
         public string $id,
@@ -36,6 +41,8 @@ final readonly class Event
         public string $summary,
         public string $url,
         public array $tags,
+        public array $sponsors = [],
+        public array $supporters = [],
     ) {
         if ($id === '' || $title === '' || $date === '') {
             throw new InvalidArgumentException('Event id, title, and date are required.');
@@ -81,6 +88,8 @@ final readonly class Event
             summary: self::requireString($data, 'summary'),
             url: self::requireString($data, 'url'),
             tags: $tags,
+            sponsors: self::parseContributors($data, 'sponsors'),
+            supporters: self::parseContributors($data, 'supporters'),
         );
     }
 
@@ -100,7 +109,38 @@ final readonly class Event
             'summary' => $this->summary,
             'url' => $this->url,
             'tags' => $this->tags,
+            'sponsors' => array_map(
+                static fn (EventContributor $item): array => $item->toArray(),
+                $this->sponsors,
+            ),
+            'supporters' => array_map(
+                static fn (EventContributor $item): array => $item->toArray(),
+                $this->supporters,
+            ),
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @return list<EventContributor>
+     */
+    private static function parseContributors(array $data, string $key): array
+    {
+        $raw = $data[$key] ?? [];
+        if (!is_array($raw)) {
+            throw new InvalidArgumentException(sprintf('Event field "%s" must be an array.', $key));
+        }
+
+        $contributors = [];
+        foreach ($raw as $item) {
+            if (!is_array($item)) {
+                throw new InvalidArgumentException(sprintf('Each entry in "%s" must be an object.', $key));
+            }
+            /** @var array<string, mixed> $item */
+            $contributors[] = EventContributor::fromArray($item);
+        }
+
+        return $contributors;
     }
 
     /**
