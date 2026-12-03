@@ -10,6 +10,7 @@ use InvalidArgumentException;
  * @phpstan-import-type SocialLinkArray from SocialLink
  * @phpstan-import-type TechStackItemArray from TechStackItem
  * @phpstan-import-type OfficialConferenceArray from OfficialConference
+ * @phpstan-import-type PhotoGalleryConfigArray from PhotoGalleryConfig
  * @phpstan-type SiteConfigArray array{
  *     name: string,
  *     tagline: string,
@@ -20,7 +21,8 @@ use InvalidArgumentException;
  *     socialLinks: list<SocialLinkArray>,
  *     techStack: list<TechStackItemArray>,
  *     disclaimer: string,
- *     officialConference: OfficialConferenceArray|null
+ *     officialConference: OfficialConferenceArray|null,
+ *     photoGallery: PhotoGalleryConfigArray|null
  * }
  */
 final readonly class SiteConfig
@@ -41,6 +43,7 @@ final readonly class SiteConfig
         public array $techStack,
         public string $disclaimer,
         public ?OfficialConference $officialConference = null,
+        public ?PhotoGalleryConfig $photoGallery = null,
     ) {
         if ($name === '' || $description === '') {
             throw new InvalidArgumentException('Site name and description are required.');
@@ -104,6 +107,16 @@ final readonly class SiteConfig
             $officialConference = OfficialConference::fromArray($rawOfficial);
         }
 
+        $photoGallery = null;
+        if (isset($data['photoGallery'])) {
+            if (!is_array($data['photoGallery'])) {
+                throw new InvalidArgumentException('photoGallery must be an object.');
+            }
+            /** @var array<string, mixed> $rawGallery */
+            $rawGallery = $data['photoGallery'];
+            $photoGallery = PhotoGalleryConfig::fromArray($rawGallery);
+        }
+
         return new self(
             name: self::requireString($data, 'name'),
             tagline: self::requireString($data, 'tagline'),
@@ -115,6 +128,7 @@ final readonly class SiteConfig
             techStack: $techStack,
             disclaimer: self::requireString($data, 'disclaimer'),
             officialConference: $officialConference,
+            photoGallery: $photoGallery,
         );
     }
 
@@ -140,6 +154,7 @@ final readonly class SiteConfig
             ),
             'disclaimer' => $this->disclaimer,
             'officialConference' => $this->officialConference?->toArray(),
+            'photoGallery' => $this->photoGallery?->toArray(),
         ];
     }
 

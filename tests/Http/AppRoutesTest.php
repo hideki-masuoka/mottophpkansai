@@ -50,4 +50,24 @@ final class AppRoutesTest extends TestCase
         self::assertStringContainsString('非公式闇前夜祭', $body);
         self::assertStringContainsString('<div id="app"></div>', $body);
     }
+
+    public function testGalleryImageRouteReturns404WhenNotFound(): void
+    {
+        $app = AppFactory::create(
+            rootDir: dirname(__DIR__, 2),
+            devServerUrl: 'http://127.0.0.1:5173',
+        );
+        $app->set('flight.handle_errors', false);
+
+        $app->request()->url = '/api/gallery/image/unknown';
+        $app->request()->method = 'GET';
+
+        ob_start();
+        $app->start();
+        $body = (string) ob_get_clean();
+
+        $decoded = json_decode($body, true);
+        self::assertIsArray($decoded);
+        self::assertSame('Not found', $decoded['error'] ?? null);
+    }
 }

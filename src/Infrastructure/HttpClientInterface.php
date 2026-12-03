@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Infrastructure;
+
+interface HttpClientInterface
+{
+    /**
+     * @return array{status: int, body: string, contentType: string|null}|null
+     */
+    public function get(string $url, int $timeoutSeconds = 5): ?array;
+}

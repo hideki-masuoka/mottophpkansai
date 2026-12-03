@@ -7,16 +7,20 @@ namespace App\Application;
 use App\Domain\Event;
 use App\Domain\EventRepositoryInterface;
 use App\Domain\EventStatus;
+use App\Domain\GalleryPhoto;
+use App\Domain\GalleryRepositoryInterface;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
 
 /**
  * @phpstan-import-type EventArray from Event
+ * @phpstan-import-type GalleryPhotoArray from GalleryPhoto
  * @phpstan-import-type SiteConfigArray from SiteConfig
  * @phpstan-type HomePagePayload array{
  *     site: SiteConfigArray,
  *     upcomingEvents: list<EventArray>,
- *     pastEvents: list<EventArray>
+ *     pastEvents: list<EventArray>,
+ *     galleryPhotos: list<GalleryPhotoArray>
  * }
  */
 final readonly class HomePageService
@@ -27,6 +31,7 @@ final readonly class HomePageService
         private EventRepositoryInterface $events,
         private SiteConfigRepositoryInterface $siteConfig,
         ?string $phpVersion = null,
+        private ?GalleryRepositoryInterface $gallery = null,
     ) {
         $this->phpVersion = $phpVersion ?? sprintf('%d.%d', PHP_MAJOR_VERSION, PHP_MINOR_VERSION);
     }
@@ -52,7 +57,8 @@ final readonly class HomePageService
         usort($upcoming, static fn (Event $a, Event $b): int => strcmp($a->date, $b->date));
         usort($past, static fn (Event $a, Event $b): int => strcmp($b->date, $a->date));
 
-        $site = $this->siteConfig->get()->toArray();
+        $siteConfig = $this->siteConfig->get();
+        $site = $siteConfig->toArray();
         $site['techStack'] = array_map(
             fn (array $item): array => [
                 'name' => $item['name'] === 'PHP' ? sprintf('PHP %s', $this->phpVersion) : $item['name'],
@@ -60,6 +66,10 @@ final readonly class HomePageService
             ],
             $site['techStack'],
         );
+
+        $galleryPhotos = $this->gallery !== null
+            ? $this->gallery->listPhotos($siteConfig->photoGallery?->driveFolderId)
+            : [];
 
         return [
             'site' => $site,
@@ -70,6 +80,10 @@ final readonly class HomePageService
             'pastEvents' => array_map(
                 static fn (Event $event): array => $event->toArray(),
                 $past,
+            ),
+            'galleryPhotos' => array_map(
+                static fn (GalleryPhoto $photo): array => $photo->toArray(),
+                $galleryPhotos,
             ),
         ];
     }

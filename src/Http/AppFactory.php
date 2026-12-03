@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Http;
 
 use App\Application\HomePageService;
+use App\Domain\GalleryRepositoryInterface;
+use App\Infrastructure\CurlHttpClient;
+use App\Infrastructure\GoogleDriveGalleryRepository;
 use App\Infrastructure\JsonEventRepository;
 use App\Infrastructure\JsonSiteConfigRepository;
 use App\Infrastructure\ViteAssetResolver;
@@ -15,13 +18,22 @@ final class AppFactory
     public static function create(
         string $rootDir,
         ?string $devServerUrl = null,
+        ?GalleryRepositoryInterface $galleryRepository = null,
     ): Engine {
         $app = new Engine();
         $app->set('flight.views.path', $rootDir . '/views');
 
         $eventRepo = new JsonEventRepository($rootDir . '/data/events.json');
         $siteRepo = new JsonSiteConfigRepository($rootDir . '/data/site.json');
-        $homeService = new HomePageService($eventRepo, $siteRepo);
+
+        $envApiKey = getenv('GOOGLE_DRIVE_API_KEY');
+        $apiKey = is_string($envApiKey) && $envApiKey !== '' ? $envApiKey : null;
+        $galleryRepo = $galleryRepository ?? new GoogleDriveGalleryRepository(
+            apiKey: $apiKey,
+            httpClient: new CurlHttpClient(),
+        );
+
+        $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo);
 
         $resolvedDevServer = $devServerUrl;
         if ($resolvedDevServer === null) {
@@ -38,6 +50,22 @@ final class AppFactory
         $app->route('GET /health', static function () use ($app): void {
             $app->response()->header('Cache-Control', 'no-store');
             $app->json(['status' => 'ok']);
+        });
+
+        $app->route('GET /api/gallery/image/@id', static function (string $id) use ($app, $siteRepo, $galleryRepo): void {
+            $folderId = $siteRepo->get()->photoGallery?->driveFolderId;
+            $image = $galleryRepo->fetchImageContent($folderId, $id);
+            if ($image === null) {
+                $app->response()->status(404);
+                $app->json(['error' => 'Not found']);
+                return;
+            }
+
+            $response = $app->response();
+            $response->header('Content-Type', $image['mimeType']);
+            $response->header('Cache-Control', 'public, max-age=3600, stale-while-revalidate=7200');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->write($image['content']);
         });
 
         $app->route('GET /', static function () use ($app, $homeService, $assetResolver): void {

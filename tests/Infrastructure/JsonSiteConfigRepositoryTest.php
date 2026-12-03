@@ -24,6 +24,8 @@ final class JsonSiteConfigRepositoryTest extends TestCase
         self::assertNotNull($config->officialConference);
         self::assertSame('PHPカンファレンス関西2026', $config->officialConference->title);
         self::assertSame('https://2026.kphpug.jp/', $config->officialConference->url);
+        self::assertNotNull($config->photoGallery);
+        self::assertSame('https://photos.app.goo.gl/63Sg6zENjd1Yj4eN8', $config->photoGallery->albumUrl);
     }
 
     public function testThrowsWhenFileDoesNotExist(): void
