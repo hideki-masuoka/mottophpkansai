@@ -26,8 +26,7 @@ final class AppFactory
         $eventRepo = new JsonEventRepository($rootDir . '/data/events.json');
         $siteRepo = new JsonSiteConfigRepository($rootDir . '/data/site.json');
 
-        $envApiKey = getenv('GOOGLE_DRIVE_API_KEY');
-        $apiKey = is_string($envApiKey) && $envApiKey !== '' ? $envApiKey : null;
+        $apiKey = self::resolveEnv('GOOGLE_DRIVE_API_KEY');
         $galleryRepo = $galleryRepository ?? new GoogleDriveGalleryRepository(
             apiKey: $apiKey,
             httpClient: new CurlHttpClient(),
@@ -35,11 +34,7 @@ final class AppFactory
 
         $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo);
 
-        $resolvedDevServer = $devServerUrl;
-        if ($resolvedDevServer === null) {
-            $envDevUrl = getenv('VITE_DEV_SERVER_URL');
-            $resolvedDevServer = is_string($envDevUrl) && $envDevUrl !== '' ? $envDevUrl : null;
-        }
+        $resolvedDevServer = $devServerUrl ?? self::resolveEnv('VITE_DEV_SERVER_URL');
 
         $assetResolver = new ViteAssetResolver(
             manifestPath: $rootDir . '/public/assets/.vite/manifest.json',
@@ -96,5 +91,16 @@ final class AppFactory
         });
 
         return $app;
+    }
+
+    private static function resolveEnv(string $name): ?string
+    {
+        $value = getenv($name);
+        if (is_string($value) && $value !== '') {
+            return $value;
+        }
+
+        $envVal = $_ENV[$name] ?? $_SERVER[$name] ?? null;
+        return is_string($envVal) && $envVal !== '' ? $envVal : null;
     }
 }

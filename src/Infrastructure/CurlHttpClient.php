@@ -23,6 +23,7 @@ final class CurlHttpClient implements HttpClientInterface
 
         $body = curl_exec($ch);
         if (!is_string($body)) {
+            error_log(sprintf('[CurlHttpClient] curl_exec failed: %s', curl_error($ch)));
             return null;
         }
 

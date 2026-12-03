@@ -46,11 +46,22 @@ final readonly class GoogleDriveGalleryRepository implements GalleryRepositoryIn
             'orderBy' => 'createdTime desc',
             'pageSize' => $limit,
             'fields' => 'files(id,name,mimeType)',
+            'supportsAllDrives' => 'true',
+            'includeItemsFromAllDrives' => 'true',
             'key' => $this->apiKey,
         ]);
 
         $response = $this->httpClient->get($url);
-        if ($response === null || $response['status'] !== 200) {
+        if ($response === null) {
+            error_log('[GoogleDriveGalleryRepository] listPhotos: HTTP request failed.');
+            return [];
+        }
+        if ($response['status'] !== 200) {
+            error_log(sprintf(
+                '[GoogleDriveGalleryRepository] listPhotos failed with HTTP %d: %s',
+                $response['status'],
+                substr($response['body'], 0, 300),
+            ));
             return [];
         }
 
@@ -124,11 +135,17 @@ final readonly class GoogleDriveGalleryRepository implements GalleryRepositoryIn
 
         $url = self::DRIVE_FILES_ENDPOINT . '/' . rawurlencode($fileId) . '?' . http_build_query([
             'alt' => 'media',
+            'supportsAllDrives' => 'true',
             'key' => $this->apiKey,
         ]);
 
         $response = $this->httpClient->get($url, timeoutSeconds: 10);
         if ($response === null || $response['status'] !== 200 || $response['body'] === '') {
+            error_log(sprintf(
+                '[GoogleDriveGalleryRepository] fetchImageContent(%s) failed with status %s',
+                $fileId,
+                $response === null ? 'null' : (string) $response['status'],
+            ));
             return null;
         }
 
