@@ -1,13 +1,14 @@
 <script lang="ts">
-  import type { EventItem } from '../types';
+  import type { EventItem, OfficialConference } from '../types';
   import EventCard from './EventCard.svelte';
 
   interface Props {
     upcomingEvents: EventItem[];
     pastEvents: EventItem[];
+    officialConference?: OfficialConference | null;
   }
 
-  let { upcomingEvents, pastEvents }: Props = $props();
+  let { upcomingEvents, pastEvents, officialConference = null }: Props = $props();
 
   let selectedArea = $state<string>('all');
 
@@ -37,6 +38,40 @@
       </div>
     {:else}
       <p class="empty-state">現在募集中のイベントはありません。次回の企画をお楽しみに。</p>
+    {/if}
+
+    {#if officialConference}
+      <aside class="official-conference" aria-labelledby="official-conference-title">
+        <div class="official-main">
+          <p class="official-kicker">OFFICIAL CONFERENCE</p>
+          <h3 id="official-conference-title" class="official-title">
+            {officialConference.title}（本編）について
+          </h3>
+          <dl class="official-meta">
+            <div class="official-meta-item">
+              <dt>開催日</dt>
+              <dd class="official-date">{officialConference.date}</dd>
+            </div>
+            <div class="official-meta-item">
+              <dt>会場</dt>
+              <dd>{officialConference.venue}</dd>
+            </div>
+          </dl>
+          <p class="official-summary">{officialConference.summary}</p>
+        </div>
+
+        <div class="official-action">
+          <a
+            href={officialConference.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="official-link"
+          >
+            公式サイトを見る
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
     {/if}
   </div>
 </section>
@@ -160,5 +195,114 @@
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
     font-size: 0.92rem;
+  }
+
+  /* Official Conference sub-section (styled to align with 2026.kphpug.jp palette) */
+  .official-conference {
+    margin-top: 2rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(133, 104, 205, 0.25);
+    background: #f6e8fe;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+
+  .official-kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #6a4fb3;
+  }
+
+  .official-title {
+    margin: 0 0 0.65rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2b2538;
+    line-height: 1.4;
+  }
+
+  .official-meta {
+    margin: 0 0 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  .official-meta-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+  }
+
+  .official-meta-item dt {
+    font-weight: 600;
+    color: #6b6478;
+  }
+
+  .official-meta-item dd {
+    margin: 0;
+    font-weight: 600;
+    color: #4b3689;
+  }
+
+  .official-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .official-summary {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #2b2538;
+    line-height: 1.65;
+    max-width: 680px;
+  }
+
+  .official-action {
+    display: flex;
+    align-items: center;
+  }
+
+  .official-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #8568cd;
+    background: #8568cd;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .official-link:hover {
+    background: #6a4fb3;
+    border-color: #6a4fb3;
+  }
+
+  @media (max-width: 760px) {
+    .official-conference {
+      grid-template-columns: 1fr;
+      padding: 1.25rem;
+      gap: 1.15rem;
+    }
+
+    .official-link {
+      width: 100%;
+    }
   }
 </style>

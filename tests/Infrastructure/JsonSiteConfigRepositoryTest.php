@@ -21,6 +21,9 @@ final class JsonSiteConfigRepositoryTest extends TestCase
         self::assertNotEmpty($config->socialLinks);
         self::assertCount(5, $config->techStack);
         self::assertSame('PHP', $config->techStack[0]->name);
+        self::assertNotNull($config->officialConference);
+        self::assertSame('PHPカンファレンス関西2026', $config->officialConference->title);
+        self::assertSame('https://2026.kphpug.jp/', $config->officialConference->url);
     }
 
     public function testThrowsWhenFileDoesNotExist(): void

@@ -23,7 +23,11 @@
       upcomingCount={data.upcomingEvents.length}
       pastCount={data.pastEvents.length}
     />
-    <EventSection upcomingEvents={data.upcomingEvents} pastEvents={data.pastEvents} />
+    <EventSection
+      upcomingEvents={data.upcomingEvents}
+      pastEvents={data.pastEvents}
+      officialConference={data.site.officialConference}
+    />
     <AboutSection />
     <ContactSection site={data.site} />
   </main>

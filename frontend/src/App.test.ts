@@ -20,6 +20,14 @@ const fixture: HomePagePayload = {
       { name: 'Flight PHP', url: 'https://docs.flightphp.com/' },
     ],
     disclaimer: '本サイトで紹介しているイベントは有志による非公式コミュニティイベントです。',
+    officialConference: {
+      title: 'PHPカンファレンス関西2026',
+      date: '2027年1月16日(土)',
+      venue: '京都リサーチパーク 4号館',
+      summary:
+        '2026年のPHPカンファレンス関西は、2027年1月16日(土)に京都リサーチパークで開催される本編カンファレンスです。',
+      url: 'https://2026.kphpug.jp/',
+    },
   },
   upcomingEvents: [
     {
@@ -89,6 +97,15 @@ describe('App', () => {
 
     const contactLink = screen.getByRole('link', { name: /Googleフォームで問い合わせる/ });
     expect(contactLink).toHaveAttribute('href', fixture.site.contactFormUrl);
+
+    expect(screen.getByText('PHPカンファレンス関西2026（本編）について')).toBeInTheDocument();
+    expect(screen.getByText('2027年1月16日(土)')).toBeInTheDocument();
+    expect(screen.getByText('京都リサーチパーク 4号館')).toBeInTheDocument();
+
+    const officialLink = screen.getByRole('link', { name: /公式サイトを見る/ });
+    expect(officialLink).toHaveAttribute('href', 'https://2026.kphpug.jp/');
+    expect(officialLink).toHaveAttribute('target', '_blank');
+    expect(officialLink).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
   it('filters past events by area', async () => {

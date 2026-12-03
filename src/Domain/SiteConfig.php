@@ -9,6 +9,7 @@ use InvalidArgumentException;
 /**
  * @phpstan-import-type SocialLinkArray from SocialLink
  * @phpstan-import-type TechStackItemArray from TechStackItem
+ * @phpstan-import-type OfficialConferenceArray from OfficialConference
  * @phpstan-type SiteConfigArray array{
  *     name: string,
  *     tagline: string,
@@ -18,7 +19,8 @@ use InvalidArgumentException;
  *     relatedHashtags: list<string>,
  *     socialLinks: list<SocialLinkArray>,
  *     techStack: list<TechStackItemArray>,
- *     disclaimer: string
+ *     disclaimer: string,
+ *     officialConference: OfficialConferenceArray|null
  * }
  */
 final readonly class SiteConfig
@@ -38,6 +40,7 @@ final readonly class SiteConfig
         public array $socialLinks,
         public array $techStack,
         public string $disclaimer,
+        public ?OfficialConference $officialConference = null,
     ) {
         if ($name === '' || $description === '') {
             throw new InvalidArgumentException('Site name and description are required.');
@@ -91,6 +94,16 @@ final readonly class SiteConfig
             );
         }
 
+        $officialConference = null;
+        if (isset($data['officialConference'])) {
+            if (!is_array($data['officialConference'])) {
+                throw new InvalidArgumentException('officialConference must be an object.');
+            }
+            /** @var array<string, mixed> $rawOfficial */
+            $rawOfficial = $data['officialConference'];
+            $officialConference = OfficialConference::fromArray($rawOfficial);
+        }
+
         return new self(
             name: self::requireString($data, 'name'),
             tagline: self::requireString($data, 'tagline'),
@@ -101,6 +114,7 @@ final readonly class SiteConfig
             socialLinks: $socialLinks,
             techStack: $techStack,
             disclaimer: self::requireString($data, 'disclaimer'),
+            officialConference: $officialConference,
         );
     }
 
@@ -125,6 +139,7 @@ final readonly class SiteConfig
                 $this->techStack,
             ),
             'disclaimer' => $this->disclaimer,
+            'officialConference' => $this->officialConference?->toArray(),
         ];
     }
 

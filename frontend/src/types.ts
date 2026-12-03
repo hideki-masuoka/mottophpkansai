@@ -31,6 +31,14 @@ export interface TechStackItem {
   url: string;
 }
 
+export interface OfficialConference {
+  title: string;
+  date: string;
+  venue: string;
+  summary: string;
+  url: string;
+}
+
 export interface SiteConfig {
   name: string;
   tagline: string;
@@ -41,6 +49,7 @@ export interface SiteConfig {
   socialLinks: SocialLink[];
   techStack: TechStackItem[];
   disclaimer: string;
+  officialConference?: OfficialConference | null;
 }
 
 export interface HomePagePayload {
