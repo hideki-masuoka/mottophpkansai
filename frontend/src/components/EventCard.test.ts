@@ -41,5 +41,53 @@ describe('EventCard', () => {
 
     expect(screen.getByText('開催終了')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /connpassで詳細を見る/ })).toBeInTheDocument();
+    expect(screen.queryByText('スポンサー')).not.toBeInTheDocument();
+    expect(screen.queryByText('開催支援者')).not.toBeInTheDocument();
+  });
+
+  it('renders sponsors and supporters with links and initial fallback', () => {
+    render(EventCard, {
+      event: {
+        ...sampleEvent,
+        sponsors: [
+          {
+            name: 'Kansai PHP Corp',
+            url: 'https://sponsor.example.com/',
+            iconUrl: '/images/sponsors/kansai.png',
+          },
+        ],
+        supporters: [
+          {
+            name: 'Alice',
+            url: 'https://x.com/alice',
+            iconUrl: null,
+          },
+          {
+            name: 'Bob',
+            url: null,
+            iconUrl: null,
+          },
+        ],
+      },
+    });
+
+    expect(screen.getByText('スポンサー')).toBeInTheDocument();
+    expect(screen.getByText('開催支援者')).toBeInTheDocument();
+
+    const sponsorLink = screen.getByRole('link', { name: 'Kansai PHP Corp' });
+    expect(sponsorLink).toHaveAttribute('href', 'https://sponsor.example.com/');
+    expect(sponsorLink).toHaveAttribute('target', '_blank');
+    expect(sponsorLink).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.getByAltText('Kansai PHP Corp')).toHaveAttribute(
+      'src',
+      '/images/sponsors/kansai.png',
+    );
+
+    const supporterLink = screen.getByRole('link', { name: 'Alice' });
+    expect(supporterLink).toHaveAttribute('href', 'https://x.com/alice');
+    expect(supporterLink).toHaveTextContent('A');
+
+    expect(screen.queryByRole('link', { name: 'Bob' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Bob')).toHaveTextContent('B');
   });
 });

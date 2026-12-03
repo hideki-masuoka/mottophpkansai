@@ -1,5 +1,11 @@
 export type EventStatus = 'upcoming' | 'past';
 
+export interface EventContributor {
+  name: string;
+  url?: string | null;
+  iconUrl?: string | null;
+}
+
 export interface EventItem {
   id: string;
   title: string;
@@ -11,6 +17,8 @@ export interface EventItem {
   summary: string;
   url: string;
   tags: string[];
+  sponsors?: EventContributor[];
+  supporters?: EventContributor[];
 }
 
 export interface SocialLink {

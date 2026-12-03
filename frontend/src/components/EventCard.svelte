@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { EventItem } from '../types';
+  import ContributorList from './ContributorList.svelte';
 
   interface Props {
     event: EventItem;
@@ -8,6 +9,9 @@
   let { event }: Props = $props();
 
   const isUpcoming = $derived(event.status === 'upcoming');
+  const sponsors = $derived(event.sponsors ?? []);
+  const supporters = $derived(event.supporters ?? []);
+  const hasContributors = $derived(sponsors.length > 0 || supporters.length > 0);
 </script>
 
 <article class="event-card" class:is-upcoming={isUpcoming}>
@@ -39,6 +43,13 @@
         <li class="tag">#{tag}</li>
       {/each}
     </ul>
+  {/if}
+
+  {#if hasContributors}
+    <div class="contributors-section">
+      <ContributorList label="スポンサー" items={sponsors} variant="sponsor" />
+      <ContributorList label="開催支援者" items={supporters} variant="supporter" />
+    </div>
   {/if}
 
   <div class="card-footer">
@@ -176,6 +187,15 @@
     color: var(--color-primary-dark);
     font-size: 0.76rem;
     font-weight: 600;
+  }
+
+  .contributors-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin: 0 0 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--color-border);
   }
 
   .card-footer {
