@@ -39,6 +39,18 @@ export interface OfficialConference {
   url: string;
 }
 
+export interface PhotoGalleryConfig {
+  albumUrl: string;
+  driveFolderId?: string | null;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  name: string;
+  mimeType: string;
+  imageUrl: string;
+}
+
 export interface SiteConfig {
   name: string;
   tagline: string;
@@ -50,10 +62,12 @@ export interface SiteConfig {
   techStack: TechStackItem[];
   disclaimer: string;
   officialConference?: OfficialConference | null;
+  photoGallery?: PhotoGalleryConfig | null;
 }
 
 export interface HomePagePayload {
   site: SiteConfig;
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
+  galleryPhotos?: GalleryPhoto[];
 }

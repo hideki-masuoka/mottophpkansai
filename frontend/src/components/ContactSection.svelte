@@ -12,7 +12,7 @@
   <div class="container">
     <div class="contact-panel">
       <div class="contact-main">
-        <p class="section-index">04</p>
+        <p class="section-index">05</p>
         <h2 class="section-title">お問い合わせ・最新情報</h2>
         <p class="contact-text">
           イベントに関するご質問や企画のご相談は、お問い合わせフォームよりお気軽にご連絡ください。最新情報や当日の様子はハッシュタグでも発信しています。

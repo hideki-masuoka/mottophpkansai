@@ -22,6 +22,7 @@
         {/if}
       </a>
       <a href="#past" class="nav-link">過去のイベント</a>
+      <a href="#gallery" class="nav-link">開催の様子</a>
       <a href="#about" class="nav-link">概要</a>
       <a href="#contact" class="nav-cta">お問い合わせ</a>
     </nav>

@@ -3,6 +3,7 @@
   import Header from './components/Header.svelte';
   import Hero from './components/Hero.svelte';
   import EventSection from './components/EventSection.svelte';
+  import PhotoGallerySection from './components/PhotoGallerySection.svelte';
   import AboutSection from './components/AboutSection.svelte';
   import ContactSection from './components/ContactSection.svelte';
   import Footer from './components/Footer.svelte';
@@ -28,6 +29,7 @@
       pastEvents={data.pastEvents}
       officialConference={data.site.officialConference}
     />
+    <PhotoGallerySection galleryConfig={data.site.photoGallery} photos={data.galleryPhotos ?? []} />
     <AboutSection />
     <ContactSection site={data.site} />
   </main>

@@ -31,7 +31,7 @@
 <section id="about" class="section">
   <div class="container">
     <div class="section-header">
-      <p class="section-index">03</p>
+      <p class="section-index">04</p>
       <h2 class="section-title">mottophpkansai とは</h2>
       <p class="section-lead">
         PHPカンファレンス関西の来場者体験をさらに良くするために集まった、有志による非公式コミュニティイベントです。

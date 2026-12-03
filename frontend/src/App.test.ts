@@ -28,6 +28,10 @@ const fixture: HomePagePayload = {
         '2026年のPHPカンファレンス関西は、2027年1月16日(土)に京都リサーチパークで開催される本編カンファレンスです。',
       url: 'https://2026.kphpug.jp/',
     },
+    photoGallery: {
+      albumUrl: 'https://photos.app.goo.gl/63Sg6zENjd1Yj4eN8',
+      driveFolderId: null,
+    },
   },
   upcomingEvents: [
     {
@@ -106,6 +110,9 @@ describe('App', () => {
     expect(officialLink).toHaveAttribute('href', 'https://2026.kphpug.jp/');
     expect(officialLink).toHaveAttribute('target', '_blank');
     expect(officialLink).toHaveAttribute('rel', expect.stringContaining('noopener'));
+
+    const albumLink = screen.getByRole('link', { name: /Google フォトで写真を見る/ });
+    expect(albumLink).toHaveAttribute('href', 'https://photos.app.goo.gl/63Sg6zENjd1Yj4eN8');
   });
 
   it('filters past events by area', async () => {
