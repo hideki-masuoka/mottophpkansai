@@ -117,28 +117,26 @@
     color: var(--color-primary-dark);
     text-decoration: none;
     transition:
-      transform 0.15s ease,
       border-color 0.15s ease,
-      box-shadow 0.15s ease;
+      background-color 0.15s ease;
   }
 
   .contributor-badge.is-sponsor {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 10px;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
     background: var(--color-surface);
   }
 
   .contributor-badge.is-supporter {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.1rem;
+    height: 2.1rem;
     border-radius: 50%;
   }
 
   a.contributor-badge:hover {
-    transform: translateY(-2px);
     border-color: var(--color-primary);
-    box-shadow: var(--shadow-sm);
+    background: var(--color-primary-light);
   }
 
   .contributor-badge img {

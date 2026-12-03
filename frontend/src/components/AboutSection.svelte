@@ -1,23 +1,23 @@
 <script lang="ts">
   interface Feature {
-    icon: string;
+    index: string;
     title: string;
     body: string;
   }
 
   const features: Feature[] = [
     {
-      icon: '🎉',
+      index: '01',
       title: 'カンファレンス前後をもっと濃く',
       body: '前夜祭やアフターハックなど、本編の前後に語り合い・手を動かせる場を用意しています。',
     },
     {
-      icon: '🤝',
+      index: '02',
       title: 'どなたでも参加OK',
       body: 'PHPカンファレンス関西の参加者はもちろん、本編に参加できない方や初参加の方も大歓迎です。',
     },
     {
-      icon: '🗾',
+      index: '03',
       title: '関西の街ごと楽しむ企画',
       body: '京都・神戸・大阪など開催地の魅力を味わいながら、エンジニア同士の新しいつながりを広げます。',
     },
@@ -27,7 +27,7 @@
 <section id="about" class="section">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">About Community</p>
+      <p class="section-index">03</p>
       <h2 class="section-title">mottophpkansai とは</h2>
       <p class="section-lead">
         PHPカンファレンス関西の来場者体験をさらに良くするために集まった、有志による非公式コミュニティイベントです。
@@ -35,9 +35,9 @@
     </div>
 
     <div class="feature-grid">
-      {#each features as feature (feature.title)}
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">{feature.icon}</div>
+      {#each features as feature (feature.index)}
+        <div class="feature-item">
+          <span class="feature-index">{feature.index}</span>
           <h3 class="feature-title">{feature.title}</h3>
           <p class="feature-body">{feature.body}</p>
         </div>
@@ -49,38 +49,45 @@
 <style>
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.75rem;
   }
 
-  .feature-card {
-    padding: 1.75rem;
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-sm);
+  .feature-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
-  .feature-icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 1rem;
-    border-radius: 12px;
-    background: var(--color-primary-light);
-    font-size: 1.4rem;
+  .feature-index {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: 0.04em;
   }
 
   .feature-title {
-    margin: 0 0 0.5rem;
-    font-size: 1.08rem;
-    font-weight: 800;
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.4;
   }
 
   .feature-body {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 820px) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
   }
 </style>

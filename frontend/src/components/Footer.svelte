@@ -35,31 +35,31 @@
 
 <style>
   .site-footer {
-    padding: 2.25rem 0 2.75rem;
+    padding: 2rem 0 2.5rem;
     border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
+    background: var(--color-bg);
   }
 
   .footer-stack {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .tech-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem 0.85rem;
-    padding-bottom: 1.35rem;
+    gap: 0.6rem 0.75rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--color-border);
   }
 
   .tech-label {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--color-text-subtle);
   }
@@ -67,7 +67,7 @@
   .tech-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -76,15 +76,15 @@
   .tech-chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.28rem 0.72rem;
-    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background: var(--color-surface-muted);
     color: var(--color-text-muted);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
     transition:
       border-color 0.15s ease,
       background-color 0.15s ease,
@@ -108,13 +108,15 @@
   .footer-brand {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-size: 0.92rem;
+    font-weight: 700;
     color: var(--color-text);
   }
 
   .footer-copy {
     margin: 0;
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--color-text-subtle);
   }
 </style>

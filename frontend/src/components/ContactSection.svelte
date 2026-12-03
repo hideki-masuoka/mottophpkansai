@@ -8,11 +8,11 @@
   let { site }: Props = $props();
 </script>
 
-<section id="contact" class="section">
+<section id="contact" class="section contact-section">
   <div class="container">
-    <div class="contact-card">
+    <div class="contact-panel">
       <div class="contact-main">
-        <p class="section-eyebrow">Contact &amp; Community</p>
+        <p class="section-index">04</p>
         <h2 class="section-title">お問い合わせ・最新情報</h2>
         <p class="contact-text">
           イベントに関するご質問や企画のご相談は、お問い合わせフォームよりお気軽にご連絡ください。最新情報や当日の様子はハッシュタグでも発信しています。
@@ -46,35 +46,26 @@
 </section>
 
 <style>
-  .contact-card {
+  .contact-section {
+    border-bottom: none;
+  }
+
+  .contact-panel {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-columns: 1.4fr 0.8fr;
     gap: 2rem;
     align-items: center;
-    padding: 2.5rem;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(
-      135deg,
-      var(--color-primary-dark) 0%,
-      var(--color-primary) 65%,
-      #6366f1 100%
-    );
-    color: #ffffff;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .contact-card .section-eyebrow {
-    color: #fed7aa;
-  }
-
-  .contact-card .section-title {
-    color: #ffffff;
+    padding: 2.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
   }
 
   .contact-text {
     margin: 0 0 1.25rem;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 0.96rem;
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
   }
 
   .hashtag-row {
@@ -84,23 +75,27 @@
   }
 
   .hashtag {
-    padding: 0.28rem 0.75rem;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
   }
 
   .hashtag.primary {
-    background: var(--color-accent);
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    font-weight: 600;
   }
 
   .contact-actions {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.65rem;
   }
 
   .contact-btn,
@@ -109,48 +104,52 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0.9rem 1.35rem;
-    border-radius: var(--radius-pill);
+    padding: 0.72rem 1.15rem;
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.94rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     transition:
-      transform 0.15s ease,
-      background-color 0.15s ease;
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
   }
 
   .contact-btn {
-    background: #ffffff;
-    color: var(--color-primary-dark);
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: #ffffff;
   }
 
   .contact-btn:hover {
-    background: var(--color-accent-light);
-    transform: translateY(-2px);
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
   }
 
   .social-btn {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
   }
 
   .social-btn:hover {
-    background: rgba(255, 255, 255, 0.24);
-    transform: translateY(-1px);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-light);
   }
 
   .disclaimer {
-    margin: 1.5rem 0 0;
-    font-size: 0.84rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.8rem;
     color: var(--color-text-subtle);
-    text-align: center;
+    line-height: 1.6;
   }
 
-  @media (max-width: 760px) {
-    .contact-card {
+  @media (max-width: 820px) {
+    .contact-panel {
       grid-template-columns: 1fr;
-      padding: 1.75rem;
+      padding: 1.5rem;
+      gap: 1.5rem;
     }
   }
 </style>
