@@ -61,6 +61,15 @@ npm run build
 ## イベント・サイト情報の更新方法
 
 - **イベント追加・ステータス変更**: `data/events.json` を編集します（`status`: `"upcoming"` または `"past"`）。
+- **スポンサー・開催支援者の掲載**: 各イベントに省略可能な `sponsors` / `supporters` 配列を追加します。ローカル画像は `public/images/` 配下に配置し、`/images/...` で指定できます（`iconUrl` 省略時は頭文字アバターが表示されます）。
+  ```json
+  "sponsors": [
+    { "name": "Example Inc.", "url": "https://example.com/", "iconUrl": "/images/sponsors/example.png" }
+  ],
+  "supporters": [
+    { "name": "PHPer Name", "url": "https://x.com/example", "iconUrl": "https://avatars.githubusercontent.com/u/1?v=4" }
+  ]
+  ```
 - **Google フォーム URL・SNS リンク等の変更**: `data/site.json` を編集します。
 
 ## デプロイ（Google Cloud Run）
