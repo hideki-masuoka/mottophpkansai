@@ -26,6 +26,9 @@ final class JsonSiteConfigRepositoryTest extends TestCase
         self::assertSame('https://2026.kphpug.jp/', $config->officialConference->url);
         self::assertNotNull($config->photoGallery);
         self::assertSame('https://photos.app.goo.gl/63Sg6zENjd1Yj4eN8', $config->photoGallery->albumUrl);
+        if ($config->photoGallery->driveFolderId !== null) {
+            self::assertMatchesRegularExpression('/^[a-zA-Z0-9_-]+$/', $config->photoGallery->driveFolderId);
+        }
     }
 
     public function testThrowsWhenFileDoesNotExist(): void
