@@ -15,6 +15,9 @@ FROM dunglas/frankenphp:1-php8.6-alpine AS runtime
 
 WORKDIR /app
 
+# Install required PHP extensions (league/commonmark requires mbstring)
+RUN install-php-extensions mbstring
+
 # Composer dependencies (production only)
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
