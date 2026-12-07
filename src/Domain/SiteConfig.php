@@ -13,6 +13,7 @@ use InvalidArgumentException;
  * @phpstan-import-type PhotoGalleryConfigArray from PhotoGalleryConfig
  * @phpstan-type SiteConfigArray array{
  *     name: string,
+ *     baseUrl: string,
  *     tagline: string,
  *     description: string,
  *     contactFormUrl: string,
@@ -44,6 +45,7 @@ final readonly class SiteConfig
         public string $disclaimer,
         public ?OfficialConference $officialConference = null,
         public ?PhotoGalleryConfig $photoGallery = null,
+        public string $baseUrl = '',
     ) {
         if ($name === '' || $description === '') {
             throw new InvalidArgumentException('Site name and description are required.');
@@ -117,6 +119,14 @@ final readonly class SiteConfig
             $photoGallery = PhotoGalleryConfig::fromArray($rawGallery);
         }
 
+        $baseUrl = '';
+        if (isset($data['baseUrl'])) {
+            if (!is_string($data['baseUrl'])) {
+                throw new InvalidArgumentException('SiteConfig field "baseUrl" must be a string.');
+            }
+            $baseUrl = rtrim($data['baseUrl'], '/');
+        }
+
         return new self(
             name: self::requireString($data, 'name'),
             tagline: self::requireString($data, 'tagline'),
@@ -129,6 +139,7 @@ final readonly class SiteConfig
             disclaimer: self::requireString($data, 'disclaimer'),
             officialConference: $officialConference,
             photoGallery: $photoGallery,
+            baseUrl: $baseUrl,
         );
     }
 
@@ -139,6 +150,7 @@ final readonly class SiteConfig
     {
         return [
             'name' => $this->name,
+            'baseUrl' => $this->baseUrl,
             'tagline' => $this->tagline,
             'description' => $this->description,
             'contactFormUrl' => $this->contactFormUrl,

@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Http;
 
 use App\Application\HomePageService;
+use App\Application\NewsPageService;
 use App\Domain\GalleryRepositoryInterface;
+use App\Infrastructure\CommonMarkRenderer;
 use App\Infrastructure\CurlHttpClient;
 use App\Infrastructure\GoogleDriveGalleryRepository;
 use App\Infrastructure\JsonEventRepository;
+use App\Infrastructure\JsonNewsRepository;
 use App\Infrastructure\JsonSiteConfigRepository;
 use App\Infrastructure\ViteAssetResolver;
 use flight\Engine;
@@ -25,6 +28,7 @@ final class AppFactory
 
         $eventRepo = new JsonEventRepository($rootDir . '/data/events.json');
         $siteRepo = new JsonSiteConfigRepository($rootDir . '/data/site.json');
+        $newsRepo = new JsonNewsRepository($rootDir . '/data/news.json');
 
         $apiKey = self::resolveEnv('GOOGLE_DRIVE_API_KEY');
         $galleryRepo = $galleryRepository ?? new GoogleDriveGalleryRepository(
@@ -32,7 +36,9 @@ final class AppFactory
             httpClient: new CurlHttpClient(),
         );
 
-        $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo);
+        $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo, news: $newsRepo);
+        $newsService = new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer());
+        $baseUrl = rtrim(self::resolveEnv('SITE_BASE_URL') ?? $siteRepo->get()->baseUrl, '/');
 
         $resolvedDevServer = $devServerUrl ?? self::resolveEnv('VITE_DEV_SERVER_URL');
 
@@ -61,6 +67,41 @@ final class AppFactory
             $response->header('Cache-Control', 'public, max-age=3600, stale-while-revalidate=7200');
             $response->header('X-Content-Type-Options', 'nosniff');
             $response->write($image['content']);
+        });
+
+        $app->route('GET /news', static function () use ($app, $newsService, $baseUrl): void {
+            $payload = $newsService->buildListPayload($baseUrl);
+
+            $response = $app->response();
+            $response->header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->header('X-Frame-Options', 'DENY');
+            $response->header('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+            $app->render('news_list', $payload);
+        });
+
+        $app->route('GET /news/@slug', static function (string $slug) use ($app, $newsService, $siteRepo, $baseUrl): void {
+            $payload = $newsService->buildDetailPayload($slug, $baseUrl);
+            if ($payload === null) {
+                $response = $app->response();
+                $response->status(404);
+                $response->header('Cache-Control', 'no-store');
+                $response->header('X-Content-Type-Options', 'nosniff');
+                $response->header('X-Frame-Options', 'DENY');
+                $app->render('not_found', [
+                    'site' => $siteRepo->get()->toArray(),
+                ]);
+                return;
+            }
+
+            $response = $app->response();
+            $response->header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->header('X-Frame-Options', 'DENY');
+            $response->header('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+            $app->render('news_detail', $payload);
         });
 
         $app->route('GET /', static function () use ($app, $homeService, $assetResolver): void {

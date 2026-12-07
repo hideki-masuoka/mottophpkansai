@@ -9,18 +9,23 @@ use App\Domain\EventRepositoryInterface;
 use App\Domain\EventStatus;
 use App\Domain\GalleryPhoto;
 use App\Domain\GalleryRepositoryInterface;
+use App\Domain\NewsItem;
+use App\Domain\NewsRepositoryInterface;
+use App\Domain\NewsStatus;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
 
 /**
  * @phpstan-import-type EventArray from Event
  * @phpstan-import-type GalleryPhotoArray from GalleryPhoto
+ * @phpstan-import-type NewsItemArray from NewsItem
  * @phpstan-import-type SiteConfigArray from SiteConfig
  * @phpstan-type HomePagePayload array{
  *     site: SiteConfigArray,
  *     upcomingEvents: list<EventArray>,
  *     pastEvents: list<EventArray>,
- *     galleryPhotos: list<GalleryPhotoArray>
+ *     galleryPhotos: list<GalleryPhotoArray>,
+ *     latestNews: list<NewsItemArray>
  * }
  */
 final readonly class HomePageService
@@ -32,6 +37,7 @@ final readonly class HomePageService
         private SiteConfigRepositoryInterface $siteConfig,
         ?string $phpVersion = null,
         private ?GalleryRepositoryInterface $gallery = null,
+        private ?NewsRepositoryInterface $news = null,
     ) {
         $this->phpVersion = $phpVersion ?? sprintf('%d.%d', PHP_MAJOR_VERSION, PHP_MINOR_VERSION);
     }
@@ -71,6 +77,19 @@ final readonly class HomePageService
             ? $this->gallery->listPhotos($siteConfig->photoGallery?->driveFolderId)
             : [];
 
+        $latestNews = [];
+        if ($this->news !== null) {
+            $publishedNews = array_values(array_filter(
+                $this->news->findAll(),
+                static fn (NewsItem $item): bool => $item->status === NewsStatus::Published,
+            ));
+            usort(
+                $publishedNews,
+                static fn (NewsItem $a, NewsItem $b): int => strcmp($b->publishedAt, $a->publishedAt),
+            );
+            $latestNews = array_slice($publishedNews, 0, 3);
+        }
+
         return [
             'site' => $site,
             'upcomingEvents' => array_map(
@@ -84,6 +103,10 @@ final readonly class HomePageService
             'galleryPhotos' => array_map(
                 static fn (GalleryPhoto $photo): array => $photo->toArray(),
                 $galleryPhotos,
+            ),
+            'latestNews' => array_map(
+                static fn (NewsItem $item): array => $item->toArray(),
+                $latestNews,
             ),
         ];
     }
