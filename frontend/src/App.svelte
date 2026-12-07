@@ -2,6 +2,7 @@
   import type { HomePagePayload } from './types';
   import Header from './components/Header.svelte';
   import Hero from './components/Hero.svelte';
+  import NewsSection from './components/NewsSection.svelte';
   import EventSection from './components/EventSection.svelte';
   import PhotoGallerySection from './components/PhotoGallerySection.svelte';
   import AboutSection from './components/AboutSection.svelte';
@@ -24,6 +25,7 @@
       upcomingCount={data.upcomingEvents.length}
       pastCount={data.pastEvents.length}
     />
+    <NewsSection items={data.latestNews ?? []} />
     <EventSection
       upcomingEvents={data.upcomingEvents}
       pastEvents={data.pastEvents}

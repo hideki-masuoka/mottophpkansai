@@ -51,6 +51,19 @@ export interface GalleryPhoto {
   imageUrl: string;
 }
 
+export interface NewsItem {
+  slug: string;
+  title: string;
+  publishedAt: string;
+  category: string;
+  status: 'published' | 'draft';
+  summary: string;
+  body: string;
+  ogpImage: string;
+  relatedEventId?: string | null;
+  hashtag?: string | null;
+}
+
 export interface SiteConfig {
   name: string;
   tagline: string;
@@ -70,4 +83,5 @@ export interface HomePagePayload {
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
   galleryPhotos?: GalleryPhoto[];
+  latestNews?: NewsItem[];
 }

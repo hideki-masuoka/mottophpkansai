@@ -15,6 +15,7 @@
     </a>
 
     <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/news" class="nav-link">お知らせ</a>
       <a href="#upcoming" class="nav-link">
         募集中
         {#if upcomingCount > 0}
