@@ -6,9 +6,10 @@
     upcomingEvents: EventItem[];
     pastEvents: EventItem[];
     officialConference?: OfficialConference | null;
+    hashtag?: string;
   }
 
-  let { upcomingEvents, pastEvents, officialConference = null }: Props = $props();
+  let { upcomingEvents, pastEvents, officialConference = null, hashtag = '#mottophpkansai' }: Props = $props();
 
   let selectedArea = $state<string>('all');
 
@@ -33,7 +34,7 @@
     {#if upcomingEvents.length > 0}
       <div class="upcoming-grid">
         {#each upcomingEvents as event (event.id)}
-          <EventCard {event} />
+          <EventCard {event} {hashtag} />
         {/each}
       </div>
     {:else}

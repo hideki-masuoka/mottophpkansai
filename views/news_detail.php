@@ -226,6 +226,44 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
         }
         .back-link { color: var(--color-primary); text-decoration: none; font-weight: 500; }
         .back-link:hover { text-decoration: underline; }
+        .share-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--color-border);
+            background: #ffffff;
+            color: var(--color-text);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .share-btn:hover {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+            color: var(--color-primary-dark);
+        }
+        .share-btn-x {
+            background: #111827;
+            border-color: #111827;
+            color: #ffffff;
+        }
+        .share-btn-x:hover {
+            background: #1f2937;
+            border-color: #1f2937;
+            color: #ffffff;
+        }
         .site-footer {
             border-top: 1px solid var(--color-border);
             background: var(--color-surface-muted);
@@ -288,6 +326,28 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
                 </section>
             <?php endif; ?>
 
+            <div class="share-actions" aria-label="SNS共有">
+                <?php
+                $shareText = sprintf('%s %s', $newsItem['title'], $hashtag);
+                $xIntentUrl = 'https://twitter.com/intent/tweet?text='
+                    . rawurlencode($shareText)
+                    . '&url='
+                    . rawurlencode($ogp['url']);
+                ?>
+                <a
+                    href="<?= $e($xIntentUrl) ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="share-btn share-btn-x"
+                >X でポスト</a>
+                <button
+                    type="button"
+                    class="share-btn"
+                    id="copy-link-btn"
+                    data-copy-url="<?= $e($ogp['url']) ?>"
+                >リンクをコピー</button>
+            </div>
+
             <div class="hashtag-bar">
                 <div>
                     ハッシュタグ:
@@ -313,5 +373,25 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
             </div>
         </div>
     </footer>
+    <script>
+        (() => {
+            const btn = document.getElementById('copy-link-btn');
+            if (!btn) return;
+            btn.addEventListener('click', async () => {
+                const url = btn.getAttribute('data-copy-url');
+                if (!url || !navigator.clipboard) return;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    const original = btn.textContent;
+                    btn.textContent = 'コピーしました';
+                    setTimeout(() => {
+                        btn.textContent = original;
+                    }, 2000);
+                } catch {
+                    // ignore clipboard errors
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -30,6 +30,7 @@
       upcomingEvents={data.upcomingEvents}
       pastEvents={data.pastEvents}
       officialConference={data.site.officialConference}
+      hashtag={data.site.hashtag}
     />
     <PhotoGallerySection galleryConfig={data.site.photoGallery} photos={data.galleryPhotos ?? []} />
     <AboutSection />

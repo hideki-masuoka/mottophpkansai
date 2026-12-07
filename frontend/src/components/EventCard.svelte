@@ -1,12 +1,14 @@
 <script lang="ts">
   import type { EventItem } from '../types';
   import ContributorList from './ContributorList.svelte';
+  import ShareButtons from './ShareButtons.svelte';
 
   interface Props {
     event: EventItem;
+    hashtag?: string;
   }
 
-  let { event }: Props = $props();
+  let { event, hashtag = '#mottophpkansai' }: Props = $props();
 
   const isUpcoming = $derived(event.status === 'upcoming');
   const sponsors = $derived(event.sponsors ?? []);
@@ -56,6 +58,7 @@
         connpassで参加登録する
         <span aria-hidden="true">↗</span>
       </a>
+      <ShareButtons title={event.title} url={event.url} {hashtag} />
     </div>
   {:else}
     <div class="archive-aside">
@@ -99,6 +102,7 @@
           connpassで詳細を見る
           <span aria-hidden="true">↗</span>
         </a>
+        <ShareButtons title={event.title} url={event.url} {hashtag} compact />
       </div>
     </div>
   {/if}
