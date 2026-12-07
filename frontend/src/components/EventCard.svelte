@@ -103,7 +103,6 @@
           connpassで詳細を見る
           <span aria-hidden="true">↗</span>
         </a>
-        <ShareButtons title={event.title} url={event.url} {hashtag} compact />
       </div>
     </div>
   {/if}
