@@ -28,12 +28,7 @@
 </script>
 
 <div class="share-buttons" class:compact aria-label="SNS共有">
-  <a
-    href={xIntentUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="share-btn share-btn-x"
-  >
+  <a href={xIntentUrl} target="_blank" rel="noopener noreferrer" class="share-btn share-btn-x">
     X でポスト
   </a>
   <button type="button" class="share-btn" onclick={copyLink}>

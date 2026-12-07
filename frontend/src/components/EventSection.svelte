@@ -9,7 +9,12 @@
     hashtag?: string;
   }
 
-  let { upcomingEvents, pastEvents, officialConference = null, hashtag = '#mottophpkansai' }: Props = $props();
+  let {
+    upcomingEvents,
+    pastEvents,
+    officialConference = null,
+    hashtag = '#mottophpkansai',
+  }: Props = $props();
 
   let selectedArea = $state<string>('all');
 
