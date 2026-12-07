@@ -25,11 +25,12 @@
 
     <h3 class="event-title">{event.title}</h3>
 
+    <div class="event-date-highlight">
+      <span class="date-label">開催日時</span>
+      <time class="date-value">{event.displayDate}</time>
+    </div>
+
     <dl class="event-meta">
-      <div class="meta-row">
-        <dt>日時</dt>
-        <dd class="mono-text">{event.displayDate}</dd>
-      </div>
       <div class="meta-row">
         <dt>会場</dt>
         <dd>{event.venue}</dd>
@@ -180,11 +181,39 @@
   }
 
   .event-title {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.75rem;
     font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.4;
     color: var(--color-text);
+  }
+
+  .event-date-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    margin: 0 0 0.95rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .date-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .date-value {
+    font-family: var(--font-mono);
+    font-size: 1.5em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #ffffff;
   }
 
   .event-meta {
@@ -213,11 +242,6 @@
     margin: 0;
     color: var(--color-text);
     font-weight: 500;
-  }
-
-  .mono-text {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
   }
 
   .event-summary {
@@ -273,24 +297,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     width: 100%;
-    padding: 0.68rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-primary);
-    background: var(--color-primary);
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #c83232;
+    background: #c83232;
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 0.96rem;
+    font-weight: 700;
     transition:
       background-color 0.15s ease,
       border-color 0.15s ease;
   }
 
   .event-link:hover {
-    background: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
+    background: #a82424;
+    border-color: #a82424;
   }
 
   /* Past archive row */
