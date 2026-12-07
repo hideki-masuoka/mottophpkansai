@@ -264,6 +264,36 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
             border-color: #1f2937;
             color: #ffffff;
         }
+        .share-btn-bluesky {
+            background: #0285ff;
+            border-color: #0285ff;
+            color: #ffffff;
+        }
+        .share-btn-bluesky:hover {
+            background: #006ce0;
+            border-color: #006ce0;
+            color: #ffffff;
+        }
+        .share-btn-facebook {
+            background: #1877f2;
+            border-color: #1877f2;
+            color: #ffffff;
+        }
+        .share-btn-facebook:hover {
+            background: #145dbf;
+            border-color: #145dbf;
+            color: #ffffff;
+        }
+        .share-btn-hatena {
+            background: #00a4de;
+            border-color: #00a4de;
+            color: #ffffff;
+        }
+        .share-btn-hatena:hover {
+            background: #0089ba;
+            border-color: #0089ba;
+            color: #ffffff;
+        }
         .site-footer {
             border-top: 1px solid var(--color-border);
             background: var(--color-surface-muted);
@@ -333,6 +363,14 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
                     . rawurlencode($shareText)
                     . '&url='
                     . rawurlencode($ogp['url']);
+                $bskyIntentUrl = 'https://bsky.app/intent/compose?text='
+                    . rawurlencode($shareText . "\n" . $ogp['url']);
+                $fbShareUrl = 'https://www.facebook.com/sharer/sharer.php?u='
+                    . rawurlencode($ogp['url']);
+                $hatenaUrl = 'https://b.hatena.ne.jp/entry/panel/?url='
+                    . rawurlencode($ogp['url'])
+                    . '&btitle='
+                    . rawurlencode($newsItem['title']);
                 ?>
                 <a
                     href="<?= $e($xIntentUrl) ?>"
@@ -340,6 +378,32 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
                     rel="noopener noreferrer"
                     class="share-btn share-btn-x"
                 >X でポスト</a>
+                <a
+                    href="<?= $e($bskyIntentUrl) ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="share-btn share-btn-bluesky"
+                >Bluesky</a>
+                <a
+                    href="<?= $e($fbShareUrl) ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="share-btn share-btn-facebook"
+                >Facebook</a>
+                <a
+                    href="<?= $e($hatenaUrl) ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="share-btn share-btn-hatena"
+                >はてブ</a>
+                <button
+                    type="button"
+                    class="share-btn"
+                    id="web-share-btn"
+                    data-share-title="<?= $e($newsItem['title']) ?>"
+                    data-share-text="<?= $e($shareText) ?>"
+                    data-share-url="<?= $e($ogp['url']) ?>"
+                >共有</button>
                 <button
                     type="button"
                     class="share-btn"
@@ -375,10 +439,7 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
     </footer>
     <script>
         (() => {
-            const btn = document.getElementById('copy-link-btn');
-            if (!btn) return;
-            btn.addEventListener('click', async () => {
-                const url = btn.getAttribute('data-copy-url');
+            const copyUrl = async (btn, url) => {
                 if (!url || !navigator.clipboard) return;
                 try {
                     await navigator.clipboard.writeText(url);
@@ -390,7 +451,32 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
                 } catch {
                     // ignore clipboard errors
                 }
-            });
+            };
+
+            const copyBtn = document.getElementById('copy-link-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    copyUrl(copyBtn, copyBtn.getAttribute('data-copy-url'));
+                });
+            }
+
+            const shareBtn = document.getElementById('web-share-btn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', async () => {
+                    const title = shareBtn.getAttribute('data-share-title') ?? '';
+                    const text = shareBtn.getAttribute('data-share-text') ?? '';
+                    const url = shareBtn.getAttribute('data-share-url') ?? '';
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({ title, text, url });
+                            return;
+                        } catch (err) {
+                            if (err instanceof Error && err.name === 'AbortError') return;
+                        }
+                    }
+                    await copyUrl(shareBtn, url);
+                });
+            }
         })();
     </script>
 </body>

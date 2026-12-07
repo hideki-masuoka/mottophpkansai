@@ -263,6 +263,10 @@
 
   .card-footer {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
   }
 
   .event-link {
@@ -368,8 +372,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1rem;
-    margin-top: 0.25rem;
+    gap: 0.9rem 1.25rem;
+    margin-top: 0.35rem;
   }
 
   .archive-link {
