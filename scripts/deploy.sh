@@ -138,9 +138,23 @@ if [[ "$HOME_STATUS" != "200" ]]; then
   exit 1
 fi
 
+ROBOTS_STATUS="$(curl -s -o /dev/null -w '%{http_code}' "${SERVICE_URL}/robots.txt")"
+if [[ "$ROBOTS_STATUS" != "200" ]]; then
+  echo "Error: GET /robots.txt returned HTTP ${ROBOTS_STATUS}" >&2
+  exit 1
+fi
+
+SITEMAP_STATUS="$(curl -s -o /dev/null -w '%{http_code}' "${SERVICE_URL}/sitemap.xml")"
+if [[ "$SITEMAP_STATUS" != "200" ]]; then
+  echo "Error: GET /sitemap.xml returned HTTP ${SITEMAP_STATUS}" >&2
+  exit 1
+fi
+
 echo "============================================================"
 echo " Deploy succeeded!"
-echo "   URL    : ${SERVICE_URL}"
-echo "   Health : ${HEALTH_BODY}"
-echo "   GET /  : HTTP ${HOME_STATUS}"
+echo "   URL             : ${SERVICE_URL}"
+echo "   Health          : ${HEALTH_BODY}"
+echo "   GET /           : HTTP ${HOME_STATUS}"
+echo "   GET /robots.txt : HTTP ${ROBOTS_STATUS}"
+echo "   GET /sitemap.xml: HTTP ${SITEMAP_STATUS}"
 echo "============================================================"
