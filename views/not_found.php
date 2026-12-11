@@ -42,7 +42,7 @@ $e = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, '
 <body>
     <main>
         <h1>404 — ページが見つかりません</h1>
-        <p>お探しのお知らせは削除されたか、まだ公開されていない可能性があります。</p>
+        <p>お探しのページは削除されたか、URLが変更された可能性があります。</p>
         <div class="links">
             <a href="/news">お知らせ一覧へ</a>
             <a href="/">トップページへ</a>

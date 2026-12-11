@@ -36,6 +36,8 @@ declare(strict_types=1);
  *     url: string,
  *     image: string|null
  * } $ogp
+ * @var string $jsonLd
+ * @var string|null $googleSiteVerification
  */
 
 $e = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -49,6 +51,10 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
     <title><?= $e($ogp['title']) ?></title>
     <meta name="description" content="<?= $e($ogp['description']) ?>">
     <meta name="theme-color" content="#4f5b93">
+    <link rel="canonical" href="<?= $e($ogp['url']) ?>">
+    <?php if ($googleSiteVerification !== null): ?>
+        <meta name="google-site-verification" content="<?= $e($googleSiteVerification) ?>">
+    <?php endif; ?>
 
     <!-- OGP / SNS -->
     <meta property="og:type" content="<?= $e($ogp['type']) ?>">
@@ -68,6 +74,8 @@ $hashtag = $newsItem['hashtag'] ?? $site['hashtag'];
     <?php if ($ogp['image'] !== null): ?>
         <meta name="twitter:image" content="<?= $e($ogp['image']) ?>">
     <?php endif; ?>
+
+    <script type="application/ld+json"><?= $jsonLd ?></script>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234f5b93'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-weight='700' font-size='28'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">

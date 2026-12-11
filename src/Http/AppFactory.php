@@ -6,6 +6,8 @@ namespace App\Http;
 
 use App\Application\HomePageService;
 use App\Application\NewsPageService;
+use App\Application\SitemapService;
+use App\Application\StructuredDataBuilder;
 use App\Domain\GalleryRepositoryInterface;
 use App\Infrastructure\CommonMarkRenderer;
 use App\Infrastructure\CurlHttpClient;
@@ -38,7 +40,10 @@ final class AppFactory
 
         $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo, news: $newsRepo);
         $newsService = new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer());
+        $sitemapService = new SitemapService($newsRepo);
+        $structuredDataBuilder = new StructuredDataBuilder();
         $baseUrl = rtrim(self::resolveEnv('SITE_BASE_URL') ?? $siteRepo->get()->baseUrl, '/');
+        $googleSiteVerification = self::resolveEnv('GOOGLE_SITE_VERIFICATION');
 
         $resolvedDevServer = $devServerUrl ?? self::resolveEnv('VITE_DEV_SERVER_URL');
 
@@ -51,6 +56,28 @@ final class AppFactory
         $app->route('GET /health', static function () use ($app): void {
             $app->response()->header('Cache-Control', 'no-store');
             $app->json(['status' => 'ok']);
+        });
+
+        $app->route('GET /robots.txt', static function () use ($app, $baseUrl): void {
+            $response = $app->response();
+            $response->header('Content-Type', 'text/plain; charset=UTF-8');
+            $response->header('Cache-Control', 'public, max-age=3600');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->write(
+                "User-agent: *\n"
+                . "Allow: /\n"
+                . "Disallow: /api/\n"
+                . "Disallow: /health\n\n"
+                . "Sitemap: {$baseUrl}/sitemap.xml\n",
+            );
+        });
+
+        $app->route('GET /sitemap.xml', static function () use ($app, $sitemapService, $baseUrl): void {
+            $response = $app->response();
+            $response->header('Content-Type', 'application/xml; charset=UTF-8');
+            $response->header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->write($sitemapService->renderXml($baseUrl));
         });
 
         $app->route('GET /api/gallery/image/@id', static function (string $id) use ($app, $siteRepo, $galleryRepo): void {
@@ -69,7 +96,7 @@ final class AppFactory
             $response->write($image['content']);
         });
 
-        $app->route('GET /news', static function () use ($app, $newsService, $baseUrl): void {
+        $app->route('GET /news', static function () use ($app, $newsService, $structuredDataBuilder, $baseUrl, $googleSiteVerification): void {
             $payload = $newsService->buildListPayload($baseUrl);
 
             $response = $app->response();
@@ -78,20 +105,17 @@ final class AppFactory
             $response->header('X-Frame-Options', 'DENY');
             $response->header('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-            $app->render('news_list', $payload);
+            $app->render('news_list', [
+                ...$payload,
+                'jsonLd' => $structuredDataBuilder->buildNewsListJsonLd($payload['site'], $baseUrl),
+                'googleSiteVerification' => $googleSiteVerification,
+            ]);
         });
 
-        $app->route('GET /news/@slug', static function (string $slug) use ($app, $newsService, $siteRepo, $baseUrl): void {
+        $app->route('GET /news/@slug', static function (string $slug) use ($app, $newsService, $structuredDataBuilder, $baseUrl, $googleSiteVerification): void {
             $payload = $newsService->buildDetailPayload($slug, $baseUrl);
             if ($payload === null) {
-                $response = $app->response();
-                $response->status(404);
-                $response->header('Cache-Control', 'no-store');
-                $response->header('X-Content-Type-Options', 'nosniff');
-                $response->header('X-Frame-Options', 'DENY');
-                $app->render('not_found', [
-                    'site' => $siteRepo->get()->toArray(),
-                ]);
+                $app->notFound();
                 return;
             }
 
@@ -101,10 +125,19 @@ final class AppFactory
             $response->header('X-Frame-Options', 'DENY');
             $response->header('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-            $app->render('news_detail', $payload);
+            $app->render('news_detail', [
+                ...$payload,
+                'jsonLd' => $structuredDataBuilder->buildNewsDetailJsonLd(
+                    $payload['site'],
+                    $payload['newsItem'],
+                    $payload['ogp'],
+                    $baseUrl,
+                ),
+                'googleSiteVerification' => $googleSiteVerification,
+            ]);
         });
 
-        $app->route('GET /', static function () use ($app, $homeService, $assetResolver): void {
+        $app->route('GET /', static function () use ($app, $homeService, $assetResolver, $structuredDataBuilder, $baseUrl, $googleSiteVerification): void {
             $payload = $homeService->buildPayload();
             $initialDataJson = json_encode(
                 $payload,
@@ -126,8 +159,27 @@ final class AppFactory
                 'site' => $payload['site'],
                 'upcomingEvents' => $payload['upcomingEvents'],
                 'pastEvents' => $payload['pastEvents'],
+                'latestNews' => $payload['latestNews'],
+                'baseUrl' => $baseUrl,
+                'jsonLd' => $structuredDataBuilder->buildHomeJsonLd(
+                    $payload['site'],
+                    $payload['upcomingEvents'],
+                    $baseUrl,
+                ),
+                'googleSiteVerification' => $googleSiteVerification,
                 'initialDataJson' => $initialDataJson,
                 'viteAssetTags' => $assetResolver->renderTags(),
+            ]);
+        });
+
+        $app->map('notFound', static function () use ($app, $siteRepo): void {
+            $response = $app->response();
+            $response->status(404);
+            $response->header('Cache-Control', 'no-store');
+            $response->header('X-Content-Type-Options', 'nosniff');
+            $response->header('X-Frame-Options', 'DENY');
+            $app->render('not_found', [
+                'site' => $siteRepo->get()->toArray(),
             ]);
         });
 
