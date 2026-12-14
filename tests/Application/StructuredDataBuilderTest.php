@@ -266,6 +266,7 @@ final class StructuredDataBuilderTest extends TestCase
             'ogpImage' => '/images/ogp/2026-12-07-announcement.png',
             'relatedEventId' => '414496',
             'hashtag' => '#mottophpkansai',
+            'publishAt' => null,
         ];
     }
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use InvalidArgumentException;
 
 /**
@@ -17,7 +19,8 @@ use InvalidArgumentException;
  *     body: string,
  *     ogpImage: string,
  *     relatedEventId: string|null,
- *     hashtag: string|null
+ *     hashtag: string|null,
+ *     publishAt: string|null
  * }
  */
 final readonly class NewsItem
@@ -33,6 +36,7 @@ final readonly class NewsItem
         public string $ogpImage,
         public ?string $relatedEventId = null,
         public ?string $hashtag = null,
+        public ?string $publishAt = null,
     ) {
         if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) !== 1) {
             throw new InvalidArgumentException(sprintf('Invalid news slug: %s', $slug));
@@ -48,6 +52,9 @@ final readonly class NewsItem
         }
         if ($ogpImage === '') {
             throw new InvalidArgumentException('News ogpImage is required.');
+        }
+        if ($publishAt !== null) {
+            self::parsePublishAt($publishAt);
         }
     }
 
@@ -78,6 +85,14 @@ final readonly class NewsItem
             $hashtag = $data['hashtag'] !== '' ? $data['hashtag'] : null;
         }
 
+        $publishAt = null;
+        if (isset($data['publishAt'])) {
+            if (!is_string($data['publishAt'])) {
+                throw new InvalidArgumentException('News field "publishAt" must be a string or null.');
+            }
+            $publishAt = $data['publishAt'] !== '' ? $data['publishAt'] : null;
+        }
+
         return new self(
             slug: self::requireString($data, 'slug'),
             title: self::requireString($data, 'title'),
@@ -89,6 +104,7 @@ final readonly class NewsItem
             ogpImage: self::requireString($data, 'ogpImage'),
             relatedEventId: $relatedEventId,
             hashtag: $hashtag,
+            publishAt: $publishAt,
         );
     }
 
@@ -108,7 +124,48 @@ final readonly class NewsItem
             'ogpImage' => $this->ogpImage,
             'relatedEventId' => $this->relatedEventId,
             'hashtag' => $this->hashtag,
+            'publishAt' => $this->publishAt,
         ];
+    }
+
+    public function effectivePublishAt(): DateTimeImmutable
+    {
+        if ($this->publishAt !== null) {
+            return self::parsePublishAt($this->publishAt);
+        }
+
+        return new DateTimeImmutable($this->publishedAt . 'T00:00:00+09:00');
+    }
+
+    public function isPublishedAt(DateTimeImmutable $now): bool
+    {
+        return $this->status === NewsStatus::Published && $this->effectivePublishAt() <= $now;
+    }
+
+    public static function compareByPublishedAtDesc(self $a, self $b): int
+    {
+        $cmp = $b->effectivePublishAt() <=> $a->effectivePublishAt();
+        if ($cmp !== 0) {
+            return $cmp;
+        }
+
+        return strcmp($b->slug, $a->slug);
+    }
+
+    private static function parsePublishAt(string $publishAt): DateTimeImmutable
+    {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/', $publishAt) !== 1) {
+            throw new InvalidArgumentException(
+                sprintf('Invalid publishAt format (expected ISO 8601 with timezone): %s', $publishAt),
+            );
+        }
+
+        $parsed = DateTimeImmutable::createFromFormat(DateTimeInterface::ATOM, $publishAt);
+        if ($parsed === false || $parsed->format('Y-m-d\TH:i:s') !== substr($publishAt, 0, 19)) {
+            throw new InvalidArgumentException(sprintf('Invalid publishAt date/time: %s', $publishAt));
+        }
+
+        return $parsed;
     }
 
     /**

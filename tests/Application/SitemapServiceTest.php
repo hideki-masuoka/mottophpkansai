@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Tests\Application;
 
 use App\Application\SitemapService;
+use App\Domain\ClockInterface;
 use App\Domain\NewsItem;
 use App\Domain\NewsRepositoryInterface;
 use App\Domain\NewsStatus;
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use SimpleXMLElement;
 
@@ -113,10 +115,39 @@ final class SitemapServiceTest extends TestCase
         self::assertSame('https://example.com/?a=1&b=2/', (string) $xml->url[0]->loc);
     }
 
+    public function testRenderXmlExcludesScheduledNewsBeforePublishAt(): void
+    {
+        $clock = new class () implements ClockInterface {
+            public function now(): DateTimeImmutable
+            {
+                return new DateTimeImmutable('2026-12-15T11:59:59+09:00');
+            }
+        };
+
+        $service = $this->createService([
+            $this->makeNews('published-post', '2026-12-10', NewsStatus::Published),
+            new NewsItem(
+                slug: 'future-post',
+                title: 'Future',
+                publishedAt: '2026-12-15',
+                category: '開催告知',
+                status: NewsStatus::Published,
+                summary: 'Summary',
+                body: 'Body',
+                ogpImage: '/images/ogp/future.png',
+                publishAt: '2026-12-15T12:00:00+09:00',
+            ),
+        ], $clock);
+
+        $xmlString = $service->renderXml('https://example.com');
+        self::assertStringContainsString('published-post', $xmlString);
+        self::assertStringNotContainsString('future-post', $xmlString);
+    }
+
     /**
      * @param list<NewsItem> $items
      */
-    private function createService(array $items): SitemapService
+    private function createService(array $items, ?ClockInterface $clock = null): SitemapService
     {
         $repo = new class ($items) implements NewsRepositoryInterface {
             /** @param list<NewsItem> $items */
@@ -128,7 +159,7 @@ final class SitemapServiceTest extends TestCase
             }
         };
 
-        return new SitemapService($repo);
+        return new SitemapService($repo, $clock);
     }
 
     private function makeNews(string $slug, string $publishedAt, NewsStatus $status): NewsItem

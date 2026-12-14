@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Application;
 
 use App\Application\NewsPageService;
+use App\Domain\ClockInterface;
 use App\Domain\Event;
 use App\Domain\EventRepositoryInterface;
 use App\Domain\NewsItem;
@@ -13,6 +14,7 @@ use App\Domain\NewsStatus;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
 use App\Infrastructure\CommonMarkRenderer;
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
 final class NewsPageServiceTest extends TestCase
@@ -71,10 +73,47 @@ final class NewsPageServiceTest extends TestCase
         self::assertSame('414496', $payload['relatedEvent']['id']);
     }
 
+    public function testScheduledNewsIsHiddenBeforePublishAtAndVisibleAfter(): void
+    {
+        $items = [
+            new NewsItem(
+                slug: '2026-12-15-scheduled',
+                title: '予約記事',
+                publishedAt: '2026-12-15',
+                category: '開催告知',
+                status: NewsStatus::Published,
+                summary: '要約',
+                body: '本文',
+                ogpImage: '/images/ogp/test.png',
+                publishAt: '2026-12-15T12:00:00+09:00',
+            ),
+        ];
+
+        $beforeClock = new class () implements ClockInterface {
+            public function now(): DateTimeImmutable
+            {
+                return new DateTimeImmutable('2026-12-15T11:59:59+09:00');
+            }
+        };
+        $serviceBefore = $this->createService($items, $beforeClock);
+        self::assertSame([], $serviceBefore->buildListPayload('https://example.com')['newsItems']);
+        self::assertNull($serviceBefore->buildDetailPayload('2026-12-15-scheduled', 'https://example.com'));
+
+        $afterClock = new class () implements ClockInterface {
+            public function now(): DateTimeImmutable
+            {
+                return new DateTimeImmutable('2026-12-15T12:00:00+09:00');
+            }
+        };
+        $serviceAfter = $this->createService($items, $afterClock);
+        self::assertCount(1, $serviceAfter->buildListPayload('https://example.com')['newsItems']);
+        self::assertNotNull($serviceAfter->buildDetailPayload('2026-12-15-scheduled', 'https://example.com'));
+    }
+
     /**
      * @param list<NewsItem> $items
      */
-    private function createService(array $items): NewsPageService
+    private function createService(array $items, ?ClockInterface $clock = null): NewsPageService
     {
         $newsRepo = new class ($items) implements NewsRepositoryInterface {
             /** @param list<NewsItem> $items */
@@ -123,7 +162,7 @@ final class NewsPageServiceTest extends TestCase
             }
         };
 
-        return new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer());
+        return new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer(), $clock);
     }
 
     private function makeNews(string $slug, string $publishedAt, NewsStatus $status): NewsItem

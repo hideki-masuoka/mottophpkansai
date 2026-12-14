@@ -8,6 +8,7 @@ use App\Application\HomePageService;
 use App\Application\NewsPageService;
 use App\Application\SitemapService;
 use App\Application\StructuredDataBuilder;
+use App\Domain\ClockInterface;
 use App\Domain\GalleryRepositoryInterface;
 use App\Infrastructure\CommonMarkRenderer;
 use App\Infrastructure\CurlHttpClient;
@@ -15,6 +16,7 @@ use App\Infrastructure\GoogleDriveGalleryRepository;
 use App\Infrastructure\JsonEventRepository;
 use App\Infrastructure\JsonNewsRepository;
 use App\Infrastructure\JsonSiteConfigRepository;
+use App\Infrastructure\SystemClock;
 use App\Infrastructure\ViteAssetResolver;
 use flight\Engine;
 
@@ -24,6 +26,7 @@ final class AppFactory
         string $rootDir,
         ?string $devServerUrl = null,
         ?GalleryRepositoryInterface $galleryRepository = null,
+        ?ClockInterface $clock = null,
     ): Engine {
         $app = new Engine();
         $app->set('flight.views.path', $rootDir . '/views');
@@ -38,9 +41,10 @@ final class AppFactory
             httpClient: new CurlHttpClient(),
         );
 
-        $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo, news: $newsRepo);
-        $newsService = new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer());
-        $sitemapService = new SitemapService($newsRepo);
+        $resolvedClock = $clock ?? new SystemClock();
+        $homeService = new HomePageService($eventRepo, $siteRepo, gallery: $galleryRepo, news: $newsRepo, clock: $resolvedClock);
+        $newsService = new NewsPageService($newsRepo, $eventRepo, $siteRepo, new CommonMarkRenderer(), $resolvedClock);
+        $sitemapService = new SitemapService($newsRepo, $resolvedClock);
         $structuredDataBuilder = new StructuredDataBuilder();
         $baseUrl = rtrim(self::resolveEnv('SITE_BASE_URL') ?? $siteRepo->get()->baseUrl, '/');
         $googleSiteVerification = self::resolveEnv('GOOGLE_SITE_VERIFICATION');

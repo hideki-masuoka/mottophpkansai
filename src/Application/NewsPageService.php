@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application;
 
+use App\Domain\ClockInterface;
 use App\Domain\Event;
 use App\Domain\EventRepositoryInterface;
 use App\Domain\NewsItem;
@@ -12,6 +13,7 @@ use App\Domain\NewsStatus;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
 use App\Infrastructure\MarkdownRendererInterface;
+use App\Infrastructure\SystemClock;
 
 /**
  * @phpstan-import-type EventArray from Event
@@ -39,27 +41,30 @@ use App\Infrastructure\MarkdownRendererInterface;
  */
 final readonly class NewsPageService
 {
+    private ClockInterface $clock;
+
     public function __construct(
         private NewsRepositoryInterface $news,
         private EventRepositoryInterface $events,
         private SiteConfigRepositoryInterface $siteConfig,
         private MarkdownRendererInterface $markdownRenderer,
-    ) {}
+        ?ClockInterface $clock = null,
+    ) {
+        $this->clock = $clock ?? new SystemClock();
+    }
 
     /**
      * @return list<NewsItem>
      */
     public function findPublished(): array
     {
+        $now = $this->clock->now();
         $published = array_values(array_filter(
             $this->news->findAll(),
-            static fn (NewsItem $item): bool => $item->status === NewsStatus::Published,
+            static fn (NewsItem $item): bool => $item->isPublishedAt($now),
         ));
 
-        usort(
-            $published,
-            static fn (NewsItem $a, NewsItem $b): int => strcmp($b->publishedAt, $a->publishedAt),
-        );
+        usort($published, [NewsItem::class, 'compareByPublishedAtDesc']);
 
         return $published;
     }

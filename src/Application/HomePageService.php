@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application;
 
+use App\Domain\ClockInterface;
 use App\Domain\Event;
 use App\Domain\EventRepositoryInterface;
 use App\Domain\EventStatus;
@@ -14,6 +15,7 @@ use App\Domain\NewsRepositoryInterface;
 use App\Domain\NewsStatus;
 use App\Domain\SiteConfig;
 use App\Domain\SiteConfigRepositoryInterface;
+use App\Infrastructure\SystemClock;
 
 /**
  * @phpstan-import-type EventArray from Event
@@ -31,6 +33,7 @@ use App\Domain\SiteConfigRepositoryInterface;
 final readonly class HomePageService
 {
     private string $phpVersion;
+    private ClockInterface $clock;
 
     public function __construct(
         private EventRepositoryInterface $events,
@@ -38,8 +41,10 @@ final readonly class HomePageService
         ?string $phpVersion = null,
         private ?GalleryRepositoryInterface $gallery = null,
         private ?NewsRepositoryInterface $news = null,
+        ?ClockInterface $clock = null,
     ) {
         $this->phpVersion = $phpVersion ?? sprintf('%d.%d', PHP_MAJOR_VERSION, PHP_MINOR_VERSION);
+        $this->clock = $clock ?? new SystemClock();
     }
 
     /**
@@ -79,14 +84,12 @@ final readonly class HomePageService
 
         $latestNews = [];
         if ($this->news !== null) {
+            $now = $this->clock->now();
             $publishedNews = array_values(array_filter(
                 $this->news->findAll(),
-                static fn (NewsItem $item): bool => $item->status === NewsStatus::Published,
+                static fn (NewsItem $item): bool => $item->isPublishedAt($now),
             ));
-            usort(
-                $publishedNews,
-                static fn (NewsItem $a, NewsItem $b): int => strcmp($b->publishedAt, $a->publishedAt),
-            );
+            usort($publishedNews, [NewsItem::class, 'compareByPublishedAtDesc']);
             $latestNews = array_slice($publishedNews, 0, 3);
         }
 

@@ -4,17 +4,23 @@ declare(strict_types=1);
 
 namespace App\Application;
 
+use App\Domain\ClockInterface;
 use App\Domain\NewsItem;
 use App\Domain\NewsRepositoryInterface;
-use App\Domain\NewsStatus;
+use App\Infrastructure\SystemClock;
 
 final readonly class SitemapService
 {
     private const string SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
+    private ClockInterface $clock;
+
     public function __construct(
         private NewsRepositoryInterface $news,
-    ) {}
+        ?ClockInterface $clock = null,
+    ) {
+        $this->clock = $clock ?? new SystemClock();
+    }
 
     public function renderXml(string $baseUrl): string
     {
@@ -47,15 +53,13 @@ final readonly class SitemapService
      */
     private function findPublishedSortedDescending(): array
     {
+        $now = $this->clock->now();
         $published = array_values(array_filter(
             $this->news->findAll(),
-            static fn (NewsItem $item): bool => $item->status === NewsStatus::Published,
+            static fn (NewsItem $item): bool => $item->isPublishedAt($now),
         ));
 
-        usort(
-            $published,
-            static fn (NewsItem $a, NewsItem $b): int => strcmp($b->publishedAt, $a->publishedAt),
-        );
+        usort($published, [NewsItem::class, 'compareByPublishedAtDesc']);
 
         return $published;
     }
