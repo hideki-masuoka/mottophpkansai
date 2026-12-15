@@ -31,7 +31,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-15-after-gyoen-hack-
 #mottophpkansai
 ```
 
-## 3. 2026-12-17（木）12:15｜前夜祭：本家登壇者向けティザートーク案内
+## 3. 2026-12-17（木）12:15｜前夜祭：本編登壇者向けティザートーク案内
 - **自動公開**: `2026-12-17T12:00:00+09:00`
 - **URL**: `https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-17-yami-zenyasai-teaser-talk`
 - **投稿文面**:
@@ -49,7 +49,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-17-yami-zenyasai-tea
 - **投稿文面**（※投稿時に最新の申込数を追記しても可）:
 ```text
 1/15（金）開催「非公式闇前夜祭」、一般参加枠（定員55名・無料）を受付中です！
-聞くだけの参加や、本家カンファレンスに参加しない方も大歓迎。JR京都駅前・キャンパスプラザ京都でお待ちしています。
+聞くだけの参加や、カンファレンス本編に参加しない方も大歓迎。JR京都駅前・キャンパスプラザ京都でお待ちしています。
 
 https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-21-yami-zenyasai-participation-status
 #mottophpkansai
@@ -61,7 +61,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-21-yami-zenyasai-par
 - **投稿文面**:
 ```text
 1/17（日）「非公式アフター御苑ハック」には決まったタイムテーブルはありません。
-本家で気になった技術を試す、参加者と語り合う、鴨川や京都御苑を散歩する…過ごし方は自由です（電源・Wi-Fiあり、入退室自由、無料）。
+本編で気になった技術を試す、参加者と語り合う、鴨川や京都御苑を散歩する…過ごし方は自由です（電源・Wi-Fiあり、入退室自由、無料）。
 
 https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-22-after-gyoen-hack-how-to-enjoy
 #mottophpkansai
@@ -97,7 +97,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-28-yami-zenyasai-yea
 - **投稿文面**:
 ```text
 年末年始に1月の京都遠征（移動・宿泊）を計画中の方へ！
-本家翌日1月17日（日）10:00〜16:30、鴨沂会館で「非公式アフター御苑ハック」を開催します。入退室自由なので帰りの新幹線・飛行機までの時間にもぜひ！
+本編翌日1月17日（日）10:00〜16:30、鴨沂会館で「非公式アフター御苑ハック」を開催します。入退室自由なので帰りの新幹線・飛行機までの時間にもぜひ！
 
 https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-29-after-gyoen-hack-year-end
 #mottophpkansai
@@ -121,7 +121,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2026-12-31-yami-zenyasai-yea
 - **投稿文面**:
 ```text
 あけましておめでとうございます！
-いよいよ来週1月15日（金）18:30より、JR京都駅前・キャンパスプラザ京都で「非公式闇前夜祭」を開催します。本家参加者もそうでない方も、ぜひお気軽にお越しください（参加無料）。
+いよいよ来週1月15日（金）18:30より、JR京都駅前・キャンパスプラザ京都で「非公式闇前夜祭」を開催します。本編参加者もそうでない方も、ぜひお気軽にお越しください（参加無料）。
 
 https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2027-01-04-yami-zenyasai-new-year
 #mottophpkansai
@@ -247,7 +247,7 @@ https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2027-01-15-yami-zenyasai-doo
 #mottophpkansai
 ```
 
-## 21. 2027-01-16（土）20:30｜アフター御苑ハック：本家当日夜のリマインド
+## 21. 2027-01-16（土）20:30｜アフター御苑ハック：本編当日夜のリマインド
 - **自動公開**: `2027-01-16T20:15:00+09:00`
 - **URL**: `https://mottophpkansai-krwu4o4b4q-an.a.run.app/news/2027-01-16-after-gyoen-hack-eve-reminder`
 - **投稿文面**:
